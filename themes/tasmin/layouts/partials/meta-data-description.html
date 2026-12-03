@@ -8,6 +8,6 @@
     {{- else if eq .Kind "term" -}}
     {{ i18n "tagDescription" (dict "Title" .Title ) }}
     {{- else -}}
-    {{ .Summary }}
+    {{ .Summary | plainify | truncate 160 }}
     {{- end -}}
 {{- end -}} 

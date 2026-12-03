@@ -59,12 +59,12 @@
                 {{ with .Params.tags }}
                 {{ range $index, $tag := . }}
                 {{ if $index }},{{ end }}
-                <a class="fs-6" href="{{ absLangURL "/tags/" }}{{ $tag | urlize }}">{{ partial "fn.title.html" $tag }}</a>
+                <a class="fs-6" href="{{ absLangURL "/tags/" }}{{ $tag | urlize }}">{{ partial "fn-title.html" $tag }}</a>
                 {{- end -}}
                 {{ end }}
             </div>
             <div class="col-12 col-md-7 text-justify">
-                {{ .Summary | truncate 400 }}
+                {{ .Summary | plainify | truncate 400 }}
                 {{ if .Truncated }}<a class="text-muted" href="{{ .RelPermalink }}">[{{i18n "readmore"}}]</a>{{ end }}
             </div>
         </article>
@@ -82,9 +82,9 @@
         </div>
         {{ range $name, $taxonomy := .Site.Taxonomies.tags }}
         <div class="col-lg-4 col-md-6 service-item">
-            <a class="text-black" href="/tags/{{ .Page.Title | urlize }}">
+            <a class="text-black" href="{{ .Page.RelPermalink }}">
                 <div class="block"> <span class="colored-box text-center h3 mb-4">{{ .Count }}</span>
-                    <h3 class="mb-3 service-title">{{ partial "fn.title.html" $name }}</h3>
+                    <h3 class="mb-3 service-title">{{ partial "fn-title.html" $name }}</h3>
                 </div>
             </a>
         </div>

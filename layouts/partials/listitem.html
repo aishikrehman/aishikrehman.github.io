@@ -34,7 +34,7 @@
     {{ end }}
   </div>
   <div class="col-12 col-md-7 text-justify">
-    {{ .Summary | truncate 400 }}
+    {{ .Summary | plainify | truncate 400 }}
     {{ if .Truncated }}<a class="text-muted" href="{{ .RelPermalink }}">[{{i18n "readmore"}}]</a>{{ end }}
   </div>
 </article>

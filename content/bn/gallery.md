@@ -15,7 +15,7 @@ description: "ব্যক্তিগত ছবির রাজ্য, যে�
 </div>
 <div class="col-lg-4 col-md-12 mb-4 mb-lg-0">
 {{< gallery 
-"https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Aishik_Rehman.jpg/215px-Aishik_Rehman.jpg"
+"https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Aishik_Rehman.jpg/250px-Aishik_Rehman.jpg"
 "Aishik Rehman at Amar Ekushey Wiki Gathering, 2023: Shahbagh, Dhaka">}}
 {{< gallery 
 "https://upload.wikimedia.org/wikipedia/commons/e/e2/Aishik_Rahman_introducing_himself_at_Bangla_WikiConference_2024.jpg" 
