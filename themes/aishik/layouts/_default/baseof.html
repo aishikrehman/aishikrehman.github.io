@@ -19,5 +19,8 @@
     data-results="{{ i18n "searchResults" (dict "Count" "%n") }}"
     data-hint="{{ i18n "searchHint" }}"
     data-lang="{{ .Language.Lang }}"></script>
+  {{- with site.Params.cfAnalyticsToken }}{{ if hugo.IsProduction }}
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ . }}"}'></script>
+  {{- end }}{{ end }}
 </body>
 </html>

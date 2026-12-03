@@ -1,0 +1,20 @@
+{{- /* Series box: lists every page that shares this page's first series, in reading order. */ -}}
+{{- with .GetTerms "series" -}}
+{{- $term := index . 0 -}}
+{{- $parts := sort $term.Pages "Params.series_order" -}}
+{{- if gt (len $parts) 1 -}}
+{{- $cur := $ -}}
+{{- $n := 0 -}}{{- range $i, $p := $parts }}{{ if eq $p.RelPermalink $cur.RelPermalink }}{{ $n = add $i 1 }}{{ end }}{{ end -}}
+<details class="series-box" open>
+  <summary>
+    <span class="series-kicker">{{ partial "icon.html" "layers" }} {{ i18n "series" }} · {{ i18n "seriesPart" (dict "N" (partial "num.html" $n) "Total" (partial "num.html" (len $parts))) }}</span>
+    <a class="series-name" href="{{ $term.RelPermalink }}">{{ $term.LinkTitle }}</a>
+  </summary>
+  <ol>
+    {{- range $parts }}
+    <li{{ if eq .RelPermalink $cur.RelPermalink }} aria-current="page"{{ end }}>{{ if eq .RelPermalink $cur.RelPermalink }}<span>{{ .Title }}</span>{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</li>
+    {{- end }}
+  </ol>
+</details>
+{{- end -}}
+{{- end -}}

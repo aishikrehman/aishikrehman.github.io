@@ -4,5 +4,7 @@
   {{- with $s.linkedin }}<li><a href="{{ . }}" rel="me noopener" target="_blank" aria-label="LinkedIn" title="LinkedIn">{{ partial "icon.html" "linkedin" }}</a></li>{{ end }}
   {{- with $s.facebook }}<li><a href="{{ . }}" rel="me noopener" target="_blank" aria-label="Facebook" title="Facebook">{{ partial "icon.html" "facebook" }}</a></li>{{ end }}
   {{- with $s.wikipedia }}<li><a href="{{ . }}" rel="me noopener" target="_blank" aria-label="Wikipedia" title="Wikipedia">{{ partial "icon.html" "wikipedia" }}</a></li>{{ end }}
+  {{- with $s.orcid }}<li><a href="{{ . }}" rel="me noopener" target="_blank" aria-label="ORCID" title="ORCID">{{ partial "icon.html" "orcid" }}</a></li>{{ end }}
+  {{- with $s.scholar }}<li><a href="{{ . }}" rel="me noopener" target="_blank" aria-label="Google Scholar" title="Google Scholar">{{ partial "icon.html" "scholar" }}</a></li>{{ end }}
   {{- with site.Params.author.email }}<li><a href="mailto:{{ . }}" aria-label="Email" title="{{ . }}">{{ partial "icon.html" "mail" }}</a></li>{{ end }}
 </ul>

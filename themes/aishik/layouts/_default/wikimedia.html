@@ -29,6 +29,7 @@
     </section>
   </div>
   <aside class="stack">
+    {{ partial "wm-stats.html" . }}
     <section class="card">
       <h2 class="card-title">{{ partial "icon.html" "shield" }} {{ i18n "userRights" }}</h2>
       <ul class="check-list">{{ range $wm.rights }}<li>{{ partial "icon.html" "check" }} {{ index . $lang }}</li>{{ end }}</ul>

@@ -8,8 +8,10 @@
       <h2 class="card-title">{{ i18n "about" }}</h2>
       <div class="prose prose-card">{{ .Content }}</div>
     </section>
+    {{ partial "timeline.html" . }}
   </div>
   <aside class="stack">
+    {{ partial "wm-stats.html" . }}
     <section class="card">
       <h2 class="card-title">{{ i18n "shortBio" }}</h2>
       <p>{{ site.Params.description }}</p>
@@ -24,6 +26,12 @@
       <ul class="check-list">{{ range $wm.affiliations }}<li>{{ partial "icon.html" "check" }} {{ index . $lang }}</li>{{ end }}</ul>
       <a class="more" href="{{ "about/wikimedia/" | relLangURL }}">{{ i18n "seeAll" }} {{ partial "icon.html" "arrow-right" }}</a>
     </section>
+    {{- with site.Data.education.items }}
+    <section class="card">
+      <h2 class="card-title">{{ partial "icon.html" "book" }} {{ i18n "education" }}</h2>
+      <ul class="check-list">{{ range . }}<li>{{ partial "icon.html" "check" }} {{ index . $lang }}</li>{{ end }}</ul>
+    </section>
+    {{- end }}
   </aside>
 </div>
 {{ end }}

@@ -1,0 +1,47 @@
+{{ define "main" }}
+{{- $poemForms := slice "কবিতা" "ছড়া" "poem" "Poem" "Poetry" -}}
+{{- $poems := slice -}}
+{{- range (where site.RegularPages "Section" "literature").ByDate }}{{ if and (ne .Layout "collection") (in $poemForms (.Params.form | default "")) }}{{ $poems = $poems | append . }}{{ end }}{{ end -}}
+<article class="book" data-reader>
+  <header class="book-cover">
+    <div class="container narrow">
+      {{ partial "breadcrumb.html" . }}
+      <p class="book-ornament" aria-hidden="true">❦</p>
+      <h1 class="book-title">{{ .Title }}</h1>
+      <p class="book-author">{{ site.Params.author.name }}</p>
+      <p class="book-lead">{{ .Description | default (i18n "collectionLead") }}</p>
+      <div class="book-actions">
+        <button class="btn btn-primary" type="button" onclick="print()">{{ partial "icon.html" "printer" }} {{ i18n "downloadPdf" }}</button>
+        <button type="button" class="icon-btn" data-font="-1" aria-label="{{ i18n "fontSmaller" }}">A−</button>
+        <button type="button" class="icon-btn" data-font="1" aria-label="{{ i18n "fontLarger" }}">A+</button>
+        <button type="button" class="icon-btn" data-paper aria-label="{{ i18n "paperMode" }}">{{ partial "icon.html" "book" }}</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container narrow">
+    {{- with .Content }}<div class="prose book-preface">{{ . }}</div>{{ end }}
+    <nav class="book-toc" aria-label="{{ i18n "contents" }}">
+      <h2>{{ i18n "contents" }}</h2>
+      <ol>
+        {{- range $i, $p := $poems }}
+        <li><a href="#poem-{{ add $i 1 }}"><span>{{ $p.Title }}</span><i></i><b>{{ partial "num.html" (add $i 1) }}</b></a></li>
+        {{- end }}
+      </ol>
+    </nav>
+
+    <div class="lit-body book-body">
+      {{- range $i, $p := $poems }}
+      <section class="book-poem" id="poem-{{ add $i 1 }}">
+        <p class="book-num">{{ partial "num.html" (add $i 1) }}</p>
+        <h2><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+        {{- with $p.Params.dedication }}<p class="lit-dedication">{{ . }}</p>{{ end }}
+        <div class="prose">{{ $p.Content }}</div>
+        {{- if not $p.Date.IsZero }}<p class="book-date muted">{{ partial "date.html" $p.Date }}</p>{{ end }}
+      </section>
+      {{- end }}
+    </div>
+    <p class="lit-end" aria-hidden="true">❦</p>
+  </div>
+</article>
+{{ end }}

@@ -1,0 +1,47 @@
+{{ define "main" }}
+{{- $bn := eq site.Language.Lang "bn" -}}
+{{ partial "page-header.html" (dict "page" . "icon" "wrench") }}
+<div class="container tools-page">
+  {{- with .Content }}<div class="prose tools-intro">{{ . }}</div>{{ end }}
+  <div class="tools-grid">
+
+    <section class="tool card" id="bangla-date">
+      <header class="tool-head"><span class="tool-ico">{{ partial "icon.html" (dict "name" "calendar" "size" 20) }}</span><div><h2>{{ if $bn }}বঙ্গাব্দ তারিখ{{ else }}Bengali calendar date{{ end }}</h2><p class="muted">{{ if $bn }}যেকোনো ইংরেজি তারিখকে বাংলাদেশের সংশোধিত বাংলা পঞ্জিকা অনুযায়ী বঙ্গাব্দে রূপান্তর{{ else }}Convert any Gregorian date to the revised Bangladesh calendar{{ end }}</p></div></header>
+      <label class="tool-field"><span>{{ if $bn }}তারিখ{{ else }}Date{{ end }}</span><input type="date" data-bd-in></label>
+      <output class="tool-out tool-big" data-bd-out>–</output>
+      <p class="tool-sub muted" data-bd-sub></p>
+    </section>
+
+    <section class="tool card" id="digits">
+      <header class="tool-head"><span class="tool-ico">{{ partial "icon.html" (dict "name" "hash" "size" 20) }}</span><div><h2>{{ if $bn }}সংখ্যা রূপান্তর{{ else }}Number converter{{ end }}</h2><p class="muted">{{ if $bn }}ইংরেজি ↔ বাংলা অঙ্ক, লাখ-কোটি ধাঁচে কমা{{ else }}English ↔ Bengali digits, lakh–crore grouping{{ end }}</p></div></header>
+      <label class="tool-field"><span>{{ if $bn }}সংখ্যা বা লেখা{{ else }}Number or text{{ end }}</span><input type="text" inputmode="decimal" value="1234567.89" data-dg-in></label>
+      <div class="tool-rows">
+        <div><span>{{ if $bn }}বাংলা অঙ্কে{{ else }}Bengali digits{{ end }}</span><output data-dg="bn"></output><button class="icon-btn" type="button" data-copy-out="bn" aria-label="Copy">{{ partial "icon.html" "copy" }}</button></div>
+        <div><span>{{ if $bn }}ইংরেজি অঙ্কে{{ else }}English digits{{ end }}</span><output data-dg="en"></output><button class="icon-btn" type="button" data-copy-out="en" aria-label="Copy">{{ partial "icon.html" "copy" }}</button></div>
+        <div><span>{{ if $bn }}লাখ-কোটি{{ else }}Lakh–crore{{ end }}</span><output data-dg="lakh"></output><button class="icon-btn" type="button" data-copy-out="lakh" aria-label="Copy">{{ partial "icon.html" "copy" }}</button></div>
+      </div>
+    </section>
+
+    <section class="tool card tool-wide" id="counter">
+      <header class="tool-head"><span class="tool-ico">{{ partial "icon.html" (dict "name" "file" "size" 20) }}</span><div><h2>{{ if $bn }}শব্দ ও বর্ণ গণনা{{ else }}Word and letter counter{{ end }}</h2><p class="muted">{{ if $bn }}যুক্তবর্ণসহ সঠিক বর্ণগুচ্ছ গণনা, বাক্য আর পড়ার সময়{{ else }}Counts grapheme clusters (conjuncts included), sentences and reading time{{ end }}</p></div></header>
+      <textarea rows="6" data-wc-in placeholder="{{ if $bn }}এখানে লেখা পেস্ট করুন…{{ else }}Paste text here…{{ end }}"></textarea>
+      <dl class="tool-stats">
+        <div><dd data-wc="words">০</dd><dt>{{ if $bn }}শব্দ{{ else }}Words{{ end }}</dt></div>
+        <div><dd data-wc="graphemes">০</dd><dt>{{ if $bn }}বর্ণগুচ্ছ{{ else }}Graphemes{{ end }}</dt></div>
+        <div><dd data-wc="chars">০</dd><dt>{{ if $bn }}ইউনিকোড অক্ষর{{ else }}Code points{{ end }}</dt></div>
+        <div><dd data-wc="sentences">০</dd><dt>{{ if $bn }}বাক্য{{ else }}Sentences{{ end }}</dt></div>
+        <div><dd data-wc="read">০</dd><dt>{{ if $bn }}মিনিট পড়া{{ else }}Min read{{ end }}</dt></div>
+      </dl>
+    </section>
+
+    <section class="tool card tool-wide" id="unicode">
+      <header class="tool-head"><span class="tool-ico">{{ partial "icon.html" (dict "name" "search" "size" 20) }}</span><div><h2>{{ if $bn }}ইউনিকোড পরিদর্শক{{ else }}Unicode inspector{{ end }}</h2><p class="muted">{{ if $bn }}প্রতিটি বর্ণগুচ্ছ কোন কোন কোডপয়েন্টে গড়া — হসন্ত, ZWJ, ZWNJ সহ{{ else }}See the code points inside each grapheme — virama, ZWJ and ZWNJ included{{ end }}</p></div></header>
+      <label class="tool-field"><span>{{ if $bn }}শব্দ{{ else }}Word{{ end }}</span><input type="text" value="ক্ষুদ্র র‍্যাব" data-uc-in></label>
+      <div class="uc-out" data-uc-out></div>
+    </section>
+
+  </div>
+</div>
+{{- $js := resources.Get "js/tools.js" | js.Build (dict "minify" true) | fingerprint }}
+<script src="{{ $js.RelPermalink }}" defer></script>
+{{ end }}

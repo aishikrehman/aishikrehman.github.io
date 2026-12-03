@@ -122,3 +122,31 @@ exploreWriting: প্রবন্ধ, ভাবনা আর ভাষা ন�
 exploreLiterature: কবিতা, গল্প আর সৃজনশীল লেখা
 exploreResearch: গবেষণাপত্র, প্রবন্ধ ও প্রকাশনা
 exploreProjects: অভিধান, টুল আর ওপেন সোর্স কাজ
+
+series: সিরিজ
+seriesPart: "পর্ব {{ .N }} / {{ .Total }}"
+comments: মন্তব্য
+commentsNote: মন্তব্য করতে GitHub অ্যাকাউন্ট লাগবে।
+shareSelection: নির্বাচিত অংশ শেয়ার
+wmLive: উইকিমিডিয়ায় অবদান (সরাসরি)
+wmTotalEdits: মোট সম্পাদনা
+wmWikis: উইকিতে সক্রিয়
+wmSince: নিবন্ধন
+wmTop: সবচেয়ে বেশি সম্পাদনা
+timeline: টাইমলাইন
+mediaTalks: মিডিয়া ও বক্তৃতা
+mediaEmpty: শিগগিরই যোগ হবে।
+media_press: সংবাদমাধ্যম
+media_interview: সাক্ষাৎকার
+media_talk: বক্তৃতা
+media_workshop: কর্মশালা
+nowUpdated: সর্বশেষ হালনাগাদ
+listen: আবৃত্তি শুনুন
+collection: কাব্যসংকলন
+collectionLead: সব কবিতা এক জায়গায়, বইয়ের মতো করে। প্রিন্ট বা PDF হিসেবে সংরক্ষণ করা যাবে।
+downloadPdf: PDF / প্রিন্ট
+contents: সূচিপত্র
+profiles: প্রোফাইল
+tools: বাংলা টুলস
+exploreTools: বঙ্গাব্দ, সংখ্যা, বর্ণ গণনা আর ইউনিকোড টুল
+education: শিক্ষা

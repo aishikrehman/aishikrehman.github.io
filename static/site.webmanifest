@@ -1,0 +1,20 @@
+{
+  "name": "ঐশিক রেহমান — Aishik Rehman",
+  "short_name": "ঐশিক",
+  "description": "ভাষা, প্রযুক্তি আর মুক্ত জ্ঞান নিয়ে ঐশিক রেহমানের ব্যক্তিগত সাইট।",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "bn-BD",
+  "background_color": "#ffffff",
+  "theme_color": "#103b2b",
+  "icons": [
+    { "src": "/uploads/favicon.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/uploads/Aishik_Rehman.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "লেখা", "url": "/posts/" },
+    { "name": "বাংলা টুলস", "url": "/tools/" },
+    { "name": "সাহিত্য", "url": "/literature/" }
+  ]
+}

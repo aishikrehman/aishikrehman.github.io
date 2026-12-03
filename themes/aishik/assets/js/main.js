@@ -322,7 +322,7 @@ $$(".prose pre").forEach((pre) => {
 });
 
 if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const els = $$(".repo-card, .explore-card, .lit-card, .showcase, .pub, .stats");
+  const els = $$(".repo-card, .explore-card, .lit-card, .showcase, .pub, .stats, .card, .post-row, .series-box, .media-item, .tl-year, .book-poem, .prose > h2, .prose > blockquote, .prose > figure, .section-head");
   const ro = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } }), { rootMargin: "0px 0px -40px 0px" });
   els.forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("reveal"); ro.observe(el); } });
 }
@@ -332,3 +332,112 @@ $$("[data-share]").forEach((b) => {
   b.removeAttribute("data-copy");
   b.addEventListener("click", () => navigator.share({ title: b.dataset.title, url: location.href }).catch(() => {}));
 });
+
+/* ---------- highlight to share ---------- */
+const quotable = $("[data-quotable], .lit-body");
+if (quotable && matchMedia("(hover: hover)").matches) {
+  const pop = document.createElement("div");
+  pop.className = "quote-pop";
+  pop.hidden = true;
+  const u = encodeURIComponent(location.href.split("#")[0]);
+  pop.innerHTML =
+    '<button type="button" data-q="x" aria-label="X">X</button>' +
+    '<button type="button" data-q="fb" aria-label="Facebook">f</button>' +
+    '<button type="button" data-q="copy" aria-label="Copy">' + (cfg.lang === "bn" ? "কপি" : "Copy") + "</button>";
+  document.body.append(pop);
+  let text = "";
+  document.addEventListener("mouseup", () => setTimeout(() => {
+    const sel = getSelection();
+    text = sel ? sel.toString().trim() : "";
+    if (!text || text.length < 8 || !quotable.contains(sel.anchorNode)) { pop.hidden = true; return; }
+    const r = sel.getRangeAt(0).getBoundingClientRect();
+    pop.hidden = false;
+    pop.style.top = scrollY + r.top - pop.offsetHeight - 10 + "px";
+    pop.style.left = Math.max(8, scrollX + r.left + r.width / 2 - pop.offsetWidth / 2) + "px";
+  }, 10));
+  document.addEventListener("mousedown", (e) => { if (!pop.contains(e.target)) pop.hidden = true; });
+  pop.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-q]");
+    if (!b) return;
+    const quote = "“" + text.slice(0, 240) + "”";
+    if (b.dataset.q === "x") open("https://x.com/intent/post?text=" + encodeURIComponent(quote) + "&url=" + u, "_blank", "noopener");
+    if (b.dataset.q === "fb") open("https://www.facebook.com/sharer/sharer.php?u=" + u + "&quote=" + encodeURIComponent(quote), "_blank", "noopener");
+    if (b.dataset.q === "copy") { navigator.clipboard?.writeText(quote + "\n" + location.href); flash(b, cfg.copied); return; }
+    pop.hidden = true;
+  });
+}
+
+/* ---------- live Wikimedia stats (CentralAuth) ---------- */
+$$("[data-wm-user]").forEach(async (box) => {
+  const key = "wm:" + box.dataset.wmUser;
+  try {
+    let d = JSON.parse(sessionStorage.getItem(key) || "null");
+    if (!d) {
+      const r = await fetch("https://meta.wikimedia.org/w/api.php?action=query&meta=globaluserinfo&guiprop=editcount%7Cmerged&format=json&origin=*&guiuser=" + encodeURIComponent(box.dataset.wmUser));
+      d = (await r.json()).query.globaluserinfo;
+      sessionStorage.setItem(key, JSON.stringify(d));
+    }
+    const wikis = (d.merged || []).filter((w) => w.editcount > 0).sort((a, b) => b.editcount - a.editcount);
+    const set = (k, v) => { const el = $("[data-wm=" + k + "]", box); if (el) el.textContent = v; };
+    set("edits", bnDigits(d.editcount.toLocaleString("en-US")));
+    set("wikis", bnDigits(wikis.length));
+    set("since", bnDigits(new Date(d.registration).getFullYear()));
+    const top = $("[data-wm=top]", box);
+    if (top && wikis.length) {
+      const max = wikis[0].editcount;
+      top.innerHTML = wikis.slice(0, 5).map((w) =>
+        '<li><a href="' + w.url + "/wiki/Special:Contributions/" + encodeURIComponent(box.dataset.wmUser) + '" target="_blank" rel="noopener">' + w.url.replace("https://", "") +
+        '</a><span class="wm-bar"><i style="width:' + Math.max(4, (w.editcount / max) * 100) + '%"></i></span><b>' + bnDigits(w.editcount.toLocaleString("en-US")) + "</b></li>").join("");
+    }
+    box.classList.add("ready");
+  } catch (e) { box.hidden = true; }
+});
+
+/* ---------- animated counters ---------- */
+if ("IntersectionObserver" in window) {
+  const co = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    co.unobserve(e.target);
+    const el = e.target;
+    const raw = el.textContent.replace(/[০-৯]/g, (c) => "০১২৩৪৫৬৭৮৯".indexOf(c)).replace(/[^\d]/g, "");
+    const end = parseInt(raw, 10);
+    const suffix = el.textContent.trim().replace(/^[0-9০-৯,]+/, "");
+    if (!end || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t0 = performance.now(), dur = 1100;
+    const tick = (t) => {
+      const p = Math.min(1, (t - t0) / dur);
+      el.textContent = bnDigits(Math.round(end * (1 - Math.pow(1 - p, 3)))) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }), { threshold: 0.6 });
+  $$("[data-count]").forEach((el) => co.observe(el));
+}
+
+/* ---------- spotlight, tilt, header state ---------- */
+const fine = matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (fine) {
+  document.querySelectorAll(".hero-panel, .post-panel, .page-hero > .container, .book-cover .container").forEach((p) => {
+    p.addEventListener("pointermove", (e) => {
+      const r = p.getBoundingClientRect();
+      p.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 55 + 22 + "%");
+      p.style.setProperty("--my", ((e.clientY - r.top) / r.height) * 55 + 22 + "%");
+    });
+  });
+  document.querySelectorAll("[data-tilt]").forEach((c) => {
+    c.addEventListener("pointermove", (e) => {
+      const r = c.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      c.classList.add("tilting");
+      c.style.transform = "perspective(800px) rotateX(" + (-y * 7).toFixed(2) + "deg) rotateY(" + (x * 9).toFixed(2) + "deg) translateY(-3px)";
+    });
+    c.addEventListener("pointerleave", () => { c.classList.remove("tilting"); c.style.transform = ""; });
+  });
+}
+const topbar = document.querySelector(".topbar");
+if (topbar) {
+  const onScroll = () => topbar.classList.toggle("scrolled", scrollY > 8);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}

@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{- $lang := site.Language.Lang -}}
+{{ partial "profile-header.html" . }}
+<div class="container narrow-wide stack media-page">
+  {{- with .Content }}<section class="card"><div class="prose prose-card">{{ . }}</div></section>{{ end }}
+  {{- $items := sort (site.Data.media.items | default slice) "date" "desc" -}}
+  {{- if $items }}
+  <ol class="media-list">
+    {{- range $items }}
+    <li class="media-item media-{{ .type }}">
+      <span class="media-type">{{ i18n (printf "media_%s" .type) | default .type }}</span>
+      <div>
+        <h3>{{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}{{ index .title $lang }}{{ with .url }}</a>{{ end }}</h3>
+        <p class="muted">{{ with .where }}{{ index . $lang }} · {{ end }}{{ partial "date.html" (time .date) }}</p>
+      </div>
+    </li>
+    {{- end }}
+  </ol>
+  {{- else }}
+  <section class="card empty-state"><p class="muted">{{ i18n "mediaEmpty" }}</p></section>
+  {{- end }}
+</div>
+{{ end }}

@@ -1,0 +1,10 @@
+# Press coverage, interviews, talks and workshops shown on /about/media/.
+# type: press | interview | talk | workshop
+#
+# Example:
+#   - date: 2023-09-10
+#     type: talk
+#     title: { bn: "বক্তৃতার শিরোনাম", en: "Talk title" }
+#     where: { bn: "অনুষ্ঠান বা পত্রিকার নাম", en: "Event or outlet" }
+#     url: https://example.com/...
+items: []

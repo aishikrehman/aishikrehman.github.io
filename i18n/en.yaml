@@ -122,3 +122,31 @@ exploreWriting: Essays and notes on language and society
 exploreLiterature: Poems, stories and creative writing
 exploreResearch: Papers, articles and publications
 exploreProjects: Dictionaries, tools and open source work
+
+series: Series
+seriesPart: "Part {{ .N }} of {{ .Total }}"
+comments: Comments
+commentsNote: Commenting needs a GitHub account.
+shareSelection: Share selection
+wmLive: Wikimedia contributions (live)
+wmTotalEdits: Total edits
+wmWikis: Wikis active on
+wmSince: Registered
+wmTop: Most edited
+timeline: Timeline
+mediaTalks: Media & talks
+mediaEmpty: Coming soon.
+media_press: Press
+media_interview: Interview
+media_talk: Talk
+media_workshop: Workshop
+nowUpdated: Last updated
+listen: Listen to the recitation
+collection: Poetry collection
+collectionLead: Every poem in one place, laid out like a book. Print it or save it as PDF.
+downloadPdf: PDF / Print
+contents: Contents
+profiles: Profiles
+tools: Bengali tools
+exploreTools: Bengali calendar, digits, grapheme counter and Unicode tools
+education: Education

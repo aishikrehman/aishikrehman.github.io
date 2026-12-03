@@ -1,0 +1,16 @@
+{{ define "main" }}
+<article class="now-page">
+  <header class="page-hero">
+    <div class="container narrow">
+      {{ partial "breadcrumb.html" . }}
+      <span class="now-badge"><span class="live-dot" aria-hidden="true"></span> /now</span>
+      <h1 class="page-hero-title">{{ .Title }}</h1>
+      {{- with .Description }}<p class="page-hero-lead">{{ . }}</p>{{ end }}
+      <p class="muted small">{{ i18n "nowUpdated" }}: <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ partial "date.html" .Lastmod }}</time></p>
+    </div>
+  </header>
+  <div class="container narrow">
+    <div class="prose now-prose">{{ .Content }}</div>
+  </div>
+</article>
+{{ end }}

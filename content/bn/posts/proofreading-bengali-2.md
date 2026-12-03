@@ -1,5 +1,7 @@
 ---
 title: প্রুফ সংশোধন, প্রুফ রিডিং বা প্রুফ চেক নির্দেশিকা
+series: [প্রুফ সংশোধন]
+series_order: 1
 tags: 
   - proofreading
 aliases:

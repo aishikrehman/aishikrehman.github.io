@@ -5,21 +5,36 @@
   <header class="article-head">
     <div class="container narrow">
       {{ partial "breadcrumb.html" . }}
-      <h1 class="article-title">{{ .Title }}</h1>
+      <div class="post-panel">
+      {{ partial "sparkles.html" . }}
       {{- if $isPost }}
-      <div class="byline">
-        <img src="/uploads/Aishik_Rehman.svg" alt="" width="36" height="36">
-        <div>
-          <a class="byline-name" href="{{ "about/" | relLangURL }}">{{ site.Params.author.name }}</a>
-          <div class="byline-meta">
-            {{- if not .Date.IsZero }}<span>{{ partial "icon.html" "calendar" }} <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time></span>{{ end }}
-            <span>{{ partial "icon.html" "clock" }} {{ partial "reading-time.html" . }}</span>
-            <span>{{ partial "num.html" .WordCount }} {{ i18n "words" }}</span>
+      {{- with .GetTerms "tags" }}<a class="article-kicker" href="{{ (index . 0).RelPermalink }}">{{ (index . 0).LinkTitle }}</a>{{ end }}
+      {{- end }}
+      <h1 class="article-title"><span class="ink">{{ .Title }}{{ partial "squiggle.html" . }}</span></h1>
+      {{- with .Description }}<p class="article-lead">{{ . }}</p>{{ end }}
+      {{- if $isPost }}
+      <div class="article-bar">
+        <div class="byline">
+          <img src="{{ site.Params.author.picture }}" alt="" width="44" height="44">
+          <div>
+            <a class="byline-name" href="{{ "about/" | relLangURL }}">{{ site.Params.author.name }}</a>
+            <div class="byline-meta">
+              {{- if not .Date.IsZero }}<span>{{ partial "icon.html" "calendar" }} <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time></span>{{ end }}
+              {{- if and (not .Lastmod.IsZero) (gt (.Lastmod.Sub .Date).Hours 24.0) }}<span title="{{ i18n "updated" }}">{{ i18n "updated" }} <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ partial "date.html" .Lastmod }}</time></span>{{ end }}
+              <span>{{ partial "icon.html" "clock" }} {{ partial "reading-time.html" . }}</span>
+              <span>{{ partial "num.html" .WordCount }} {{ i18n "words" }}</span>
+            </div>
           </div>
         </div>
+        <div class="article-actions">
+          <a class="icon-btn" href="https://www.facebook.com/sharer/sharer.php?u={{ .Permalink | urlquery }}" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">{{ partial "icon.html" "facebook" }}</a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ .Permalink | urlquery }}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">{{ partial "icon.html" "linkedin" }}</a>
+          <button class="icon-btn" type="button" data-copy="{{ .Permalink }}" aria-label="{{ i18n "copyLink" | default "Copy link" }}" title="{{ i18n "copyLink" | default "Copy link" }}">{{ partial "icon.html" "link" }}</button>
+        </div>
       </div>
-      {{ partial "tags.html" . }}
+      {{- with .GetTerms "tags" }}{{ if gt (len .) 1 }}{{ partial "tags.html" $ }}{{ end }}{{ end }}
       {{- end }}
+      </div>
     </div>
   </header>
 
@@ -32,7 +47,8 @@
       </details>
     </aside>
     {{- end }}
-    <div class="prose">
+    <div class="prose" data-quotable>
+      {{- if $isPost }}{{ partial "series-box.html" . }}{{ end }}
       {{ .Content }}
     </div>
   </div>
@@ -54,6 +70,8 @@
       {{- with .PrevInSection }}<a class="pager-item" href="{{ .RelPermalink }}"><small>{{ partial "icon.html" "arrow-left" }} {{ i18n "prevPost" }}</small><strong>{{ .Title }}</strong></a>{{ else }}<span></span>{{ end }}
       {{- with .NextInSection }}<a class="pager-item pager-next" href="{{ .RelPermalink }}"><small>{{ i18n "nextPost" }} {{ partial "icon.html" "arrow-right" }}</small><strong>{{ .Title }}</strong></a>{{ end }}
     </nav>
+
+    {{ partial "comments.html" . }}
 
     {{- $related := .Site.RegularPages.Related . | first 3 }}
     {{- with $related }}

@@ -1,0 +1,20 @@
+{{- /* Year-by-year timeline built from data/timeline.yaml plus every campaign role in data/wikimedia.yaml. */ -}}
+{{- $lang := site.Language.Lang -}}
+{{- $items := slice -}}
+{{- range site.Data.timeline.items }}{{ $items = $items | append (dict "year" .year "text" (index . $lang) "kind" (.kind | default "work")) }}{{ end -}}
+{{- range site.Data.wikimedia.campaigns }}{{ $name := index .name $lang }}{{ range .roles }}{{ $items = $items | append (dict "year" .year "text" (printf "%s — %s" $name (index . $lang)) "kind" "wikimedia") }}{{ end }}{{ end -}}
+{{- with site.Data.wikimedia.since }}{{ $items = $items | append (dict "year" . "text" (cond (eq $lang "bn") "উইকিমিডিয়া আন্দোলনে যোগদান" "Joined the Wikimedia movement") "kind" "start") }}{{ end -}}
+{{- $years := slice }}{{ range $items }}{{ $years = $years | append .year }}{{ end }}{{ $years = $years | uniq | sort | collections.Reverse -}}
+<section class="card timeline-card">
+  <h2 class="card-title">{{ partial "icon.html" "calendar" }} {{ i18n "timeline" }}</h2>
+  <ol class="tl">
+    {{- range $y := $years }}
+    <li class="tl-year">
+      <span class="tl-y">{{ partial "num.html" $y }}</span>
+      <ul>
+        {{- range where $items "year" $y }}<li class="tl-{{ .kind }}">{{ .text }}</li>{{ end }}
+      </ul>
+    </li>
+    {{- end }}
+  </ol>
+</section>

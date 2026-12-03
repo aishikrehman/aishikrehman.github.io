@@ -8,7 +8,7 @@
 {{- $desc := .Scratch.Get "seoDesc" | default site.Params.description -}}
 {{- $img := .Scratch.Get "seoImg" -}}
 {{- $sameAs := slice -}}
-{{- range $k, $v := $a.social }}{{ $sameAs = $sameAs | append $v }}{{ end -}}
+{{- range $k, $v := $a.social }}{{ with $v }}{{ $sameAs = $sameAs | append (cond (eq $k "wikidata") (printf "https://www.wikidata.org/wiki/%s" .) .) }}{{ end }}{{ end -}}
 {{- range $seo.sameAs }}{{ $sameAs = $sameAs | append . }}{{ end -}}
 {{- $person := dict
     "@type" "Person"
@@ -25,6 +25,7 @@
     "knowsLanguage" (slice "bn" "en")
     "knowsAbout" $seo.knowsAbout
     "sameAs" $sameAs -}}
+{{- with $a.social.orcid }}{{ $person = merge $person (dict "identifier" (dict "@type" "PropertyValue" "propertyID" "ORCID" "value" (replace . "https://orcid.org/" ""))) }}{{ end -}}
 {{- $website := dict
     "@type" "WebSite"
     "@id" $siteID
@@ -53,6 +54,8 @@
   {{- else if eq .Section "projects" -}}
     {{- $p := .Params -}}
     {{- $graph = $graph | append (merge $base (dict "@type" "SoftwareSourceCode" "name" .Title "description" $desc "author" $byline "codeRepository" (printf "https://github.com/%s" ($p.repo | default "")) "programmingLanguage" ($p.language | default "") "keywords" (delimit ($p.topics | default slice) ", "))) -}}
+  {{- else if eq .Layout "tools" -}}
+    {{- $graph = $graph | append (merge $base (dict "@type" "WebApplication" "name" .Title "description" $desc "applicationCategory" "UtilitiesApplication" "operatingSystem" "Any" "browserRequirements" "Requires JavaScript" "isAccessibleForFree" true "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "BDT") "author" $byline "featureList" (slice "Bengali calendar date converter" "Bengali/English digit converter" "Grapheme and word counter" "Unicode inspector"))) -}}
   {{- else if eq .Section "about" -}}
     {{- $graph = $graph | append (merge $base (dict "@type" "ProfilePage" "name" .Title "mainEntity" (dict "@id" $personID) "about" (dict "@id" $personID))) -}}
   {{- else if ne .Section "research" -}}

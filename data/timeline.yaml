@@ -1,0 +1,10 @@
+# Extra timeline entries (jobs, awards, publications, talks). Wikimedia campaign roles are added
+# automatically from data/wikimedia.yaml, so do not repeat them here.
+# kind: work | award | publication | talk
+#
+# Example:
+#   - year: 2024
+#     kind: award
+#     bn: "পুরস্কারের নাম"
+#     en: "Award name"
+items: []

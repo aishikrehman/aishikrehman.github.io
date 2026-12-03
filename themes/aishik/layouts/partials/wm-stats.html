@@ -1,0 +1,12 @@
+{{- with site.Params.wikimediaUser -}}
+<section class="card wm-live" data-wm-user="{{ . }}">
+  <h2 class="card-title"><span class="live-dot" aria-hidden="true"></span> {{ i18n "wmLive" }}</h2>
+  <div class="wm-nums">
+    <div><b data-wm="edits">–</b><span>{{ i18n "wmTotalEdits" }}</span></div>
+    <div><b data-wm="wikis">–</b><span>{{ i18n "wmWikis" }}</span></div>
+    <div><b data-wm="since">–</b><span>{{ i18n "wmSince" }}</span></div>
+  </div>
+  <h3 class="wm-top-title">{{ i18n "wmTop" }}</h3>
+  <ol class="wm-top" data-wm="top"></ol>
+</section>
+{{- end -}}

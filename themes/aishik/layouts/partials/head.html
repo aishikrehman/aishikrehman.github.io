@@ -4,6 +4,8 @@
 {{- if not $desc }}{{ if .IsHome }}{{ $desc = site.Params.description }}{{ else if eq .Kind "term" }}{{ $desc = i18n "tagDescription" (dict "Title" .Title) }}{{ else }}{{ $desc = .Summary | plainify | htmlUnescape | truncate 160 }}{{ end }}{{ end -}}
 {{- $desc = $desc | default site.Params.description -}}
 {{- $img := .Params.img | default site.Params.og.image | absURL -}}
+{{- $ogCard := false -}}
+{{- if and .IsPage (not .Params.img) (.OutputFormats.Get "og") hugo.IsProduction }}{{ $img = printf "%sog.png" .Permalink }}{{ $ogCard = true }}{{ end -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ $title }}</title>
@@ -19,6 +21,9 @@
 <link rel="me" href="{{ site.Params.author.social.linkedin }}">
 <link rel="sitemap" type="application/xml" href="{{ (index site.Sites 0).Home.Permalink }}sitemap.xml">
 <link rel="icon" href="/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="/uploads/Aishik_Rehman.svg">
+<link rel="apple-touch-icon" href="/uploads/favicon.png">
+<link rel="manifest" href="/site.webmanifest">
 {{- range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
 {{- end }}
@@ -34,6 +39,7 @@
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:locale" content="{{ replace .Language.LanguageCode "-" "_" }}">
 <meta property="og:image" content="{{ $img }}">
+{{- if $ogCard }}<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">{{ end }}
 <meta property="og:image:alt" content="{{ $title }}">
 {{- range .Translations }}<meta property="og:locale:alternate" content="{{ replace .Language.LanguageCode "-" "_" }}">{{ end }}
 {{- if and .IsPage (in (slice "posts" "literature" "research") .Section) }}

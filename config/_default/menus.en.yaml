@@ -15,14 +15,18 @@ main:
     identifier: projects
     url: /projects/
     weight: 4
+  - name: Tools
+    identifier: tools
+    url: /tools/
+    weight: 5
   - name: About
     identifier: about
     url: /about/
-    weight: 5
+    weight: 6
   - name: Contact
     identifier: contact
     url: /contact/
-    weight: 6
+    weight: 7
 
 about:
   - name: About
@@ -39,6 +43,12 @@ about:
     weight: 4
 
 footer:
+  - name: Now
+    url: /now/
+    weight: 5
+  - name: Bengali tools
+    url: /tools/
+    weight: 5
   - name: Literature
     url: /literature/
     weight: 2

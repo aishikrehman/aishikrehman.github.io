@@ -54,6 +54,12 @@ jobs:
           HUGO_ENVIRONMENT: production
         run: |
           hugo --minify
+      - name: Render share images
+        continue-on-error: true
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+          node scripts/og.mjs public
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

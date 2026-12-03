@@ -25,6 +25,7 @@ languages:
         name: ঐশিক রেহমান
         jobtitle: উইকিমিডিয়ান ও অভিধানকার (বিসিএসই)
       description: একজন বাংলা কম্পিউটেশনাল ভাষাবিদ এবং কম্পিউটার সায়েন্স এবং ইঞ্জিনিয়ারিং এর পটভূমি সহ বিকাশকারী।
+      marquee: ["বাংলা অভিধান", "পরিভাষা", "কম্পিউটেশনাল ভাষাবিজ্ঞান", "বাংলা উইকিপিডিয়া", "উইকিঅভিধান", "উইকিউপাত্ত", "উইকিমিডিয়া কমন্স", "মুক্ত জ্ঞান", "প্রুফ সংশোধন", "কবিতা", "ওপেন সোর্স"]
       intro: ভাষা, প্রযুক্তি আর মুক্ত জ্ঞান নিয়ে কাজ করি। বাংলা অভিধান ও পরিভাষা তৈরি করি, উইকিমিডিয়া প্রকল্পে অবদান রাখি, আর মাঝে মাঝে লিখি।
   en:
     disabled: false
@@ -40,6 +41,7 @@ languages:
         name: Aishik Rehman
         jobtitle: Wikimedian and Lexicologist (BCSE)
       description: a Bengali computational linguist and developer with a background in computer science and engineering.
+      marquee: ["Bengali lexicography", "Terminology", "Computational linguistics", "Bengali Wikipedia", "Wiktionary", "Wikidata", "Wikimedia Commons", "Open knowledge", "Proofreading", "Poetry", "Open source"]
       intro: I work at the meeting point of language, technology and open knowledge — building Bengali dictionaries and terminology, contributing to Wikimedia projects, and writing now and then.
 
 params:
@@ -60,6 +62,10 @@ params:
       linkedin: "https://linkedin.com/in/aishikrehman"
       github: "https://github.com/aishikrehman"
       wikipedia: "https://bn.wikipedia.org/wiki/User:Aishik_Rehman"
+      # Fill these to show them on the research page and in Google structured data
+      orcid: "https://orcid.org/0000-0003-3665-4770"
+      scholar: ""
+      wikidata: "Q113513780"
     picture: /uploads/Aishik_Rehman.svg
   seo:
     alternateNames: ["ঐশিক রেহমান", "ঐশিক", "Aishik Rehman", "Oishik Rehman", "Aishik"]
@@ -68,6 +74,17 @@ params:
       - "https://x.com/RehmanAishik"
       - "https://meta.wikimedia.org/wiki/User:Aishik_Rehman"
       - "https://en.wikipedia.org/wiki/User:Aishik_Rehman"
+      - "https://www.instagram.com/aishikrehman/"
+      - "https://bn.wiktionary.org/wiki/User:Aishik_Rehman"
+  # Giscus comments: enable Discussions on the repo, then fill categoryId from https://giscus.app
+  giscus:
+    repo: aishikrehman/aishikrehman.github.io
+    repoId: R_kgDOJP83kA
+    category: Comments
+    categoryId: ""
+  # Cloudflare Web Analytics beacon token (leave empty if enabled automatically in Cloudflare)
+  cfAnalyticsToken: ""
+  wikimediaUser: Aishik Rehman
   github:
     user: aishikrehman
     repo: aishikrehman.github.io
@@ -80,6 +97,7 @@ params:
 
 taxonomies:
   tag: tags
+  series: series
 
 markup:
   goldmark:
@@ -92,6 +110,13 @@ markup:
     startLevel: 2
 
 outputFormats:
+  OG:
+    mediaType: text/html
+    baseName: og
+    isHTML: true
+    notAlternative: true
+    permalinkable: false
+    noUgly: true
   SearchIndex:
     mediaType: application/json
     baseName: search-index
@@ -107,3 +132,8 @@ sitemap:
   filename: sitemap.xml
 
 enableGitInfo: true
+
+# Share-image cards (og.html) for posts, literature and research; scripts/og.mjs turns them into og.png in CI
+cascade:
+  - _target: { path: "{/posts/**,/literature/**,/research/**}", kind: page }
+    outputs: [HTML, OG]

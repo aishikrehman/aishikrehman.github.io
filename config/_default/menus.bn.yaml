@@ -15,14 +15,18 @@ main:
     identifier: projects
     url: /projects/
     weight: 4
+  - name: টুলস
+    identifier: tools
+    url: /tools/
+    weight: 5
   - name: পরিচিতি
     identifier: about
     url: /about/
-    weight: 5
+    weight: 6
   - name: যোগাযোগ
     identifier: contact
     url: /contact/
-    weight: 6
+    weight: 7
 
 about:
   - name: পরিচিতি
@@ -39,6 +43,12 @@ about:
     weight: 4
 
 footer:
+  - name: এখন
+    url: /now/
+    weight: 5
+  - name: বাংলা টুলস
+    url: /tools/
+    weight: 5
   - name: সাহিত্য
     url: /literature/
     weight: 2

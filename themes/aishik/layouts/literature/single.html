@@ -17,15 +17,22 @@
       <button type="button" class="icon-btn" data-font="1" title="{{ i18n "fontLarger" }}" aria-label="{{ i18n "fontLarger" }}">A+</button>
       <button type="button" class="icon-btn" data-paper title="{{ i18n "paperMode" }}" aria-label="{{ i18n "paperMode" }}">{{ partial "icon.html" "book" }}</button>
     </div>
+    {{- with .Params.audio }}
+    <figure class="lit-audio">
+      <figcaption>{{ partial "icon.html" "headphones" }} {{ i18n "listen" }}</figcaption>
+      <audio controls preload="none" src="{{ . }}"></audio>
+    </figure>
+    {{- end }}
   </header>
   {{- with .Params.cover }}<figure class="lit-cover container"><img src="{{ . }}" alt="" loading="lazy"></figure>{{ end }}
-  <div class="lit-body prose container">
+  <div class="lit-body prose container" data-quotable>
     {{ .Content }}
   </div>
   <p class="lit-end" aria-hidden="true">❦</p>
   <footer class="container narrow article-foot">
     {{ partial "tags.html" . }}
     {{ partial "share.html" . }}
+    {{ partial "comments.html" . }}
     <nav class="pager">
       {{- with .PrevInSection }}<a class="pager-item" href="{{ .RelPermalink }}"><small>{{ partial "icon.html" "arrow-left" }} {{ i18n "prevPost" }}</small><strong>{{ .Title }}</strong></a>{{ else }}<span></span>{{ end }}
       {{- with .NextInSection }}<a class="pager-item pager-next" href="{{ .RelPermalink }}"><small>{{ i18n "nextPost" }} {{ partial "icon.html" "arrow-right" }}</small><strong>{{ .Title }}</strong></a>{{ end }}

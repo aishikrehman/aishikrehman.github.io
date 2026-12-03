@@ -1,7 +1,9 @@
---- 
+---
 title: প্রুফ সংশোধনের নিয়ম
 aliases:
   - /2022/09/proof-check-1_01244151556.html
+series: [প্রুফ সংশোধন]
+series_order: 2
 tags: 
   - proofreading
 ---

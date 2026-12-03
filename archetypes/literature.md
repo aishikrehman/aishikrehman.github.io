@@ -6,5 +6,7 @@ form: কবিতা   # কবিতা | ছড়া | গল্প | অণ
 subtitle: ""
 dedication: ""
 place: ""
+audio: ""      # recitation file, e.g. /uploads/audio/poem.mp3
+cover: ""
 tags: []
 ---
