@@ -125,8 +125,6 @@ exploreProjects: Dictionaries, tools and open source work
 
 series: Series
 seriesPart: "Part {{ .N }} of {{ .Total }}"
-comments: Comments
-commentsNote: Commenting needs a GitHub account.
 shareSelection: Share selection
 wmLive: Wikimedia contributions (live)
 wmTotalEdits: Total edits
@@ -150,3 +148,16 @@ profiles: Profiles
 tools: Bengali tools
 exploreTools: Bengali calendar, digits, grapheme counter and Unicode tools
 education: Education
+lineSpacing: Line spacing
+focusMode: Focus mode
+resetPrefs: Reset
+citeThis: Cite this post
+glossary: Glossary
+termsCount: "{{ .Count }} terms"
+findTerm: Find a term…
+jumpLetter: Jump to letter
+noTerm: No matching term.
+wordOfDay: Word of the day
+example: Example
+seeAlso: See also
+allTerms: All terms

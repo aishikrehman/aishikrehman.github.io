@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{- $terms := sort .RegularPages "Title" -}}
+{{ partial "page-header.html" (dict "page" . "icon" "book" "count" (partial "num.html" (i18n "termsCount" (dict "Count" (len $terms))))) }}
+<div class="container section-tight glossary">
+  {{ partial "word-of-day.html" . }}
+
+  <div class="gl-tools">
+    <label class="gl-search">{{ partial "icon.html" "search" }}<input type="search" placeholder="{{ i18n "findTerm" }}" data-gl-filter aria-label="{{ i18n "findTerm" }}"></label>
+    <nav class="gl-letters" aria-label="{{ i18n "jumpLetter" }}">
+      {{- $seen := slice }}
+      {{- range $terms }}{{ $l := substr .Title 0 1 }}{{ if not (in $seen $l) }}{{ $seen = $seen | append $l }}<a href="#gl-{{ $l }}">{{ $l }}</a>{{ end }}{{ end }}
+    </nav>
+  </div>
+
+  {{- with .Content }}<div class="prose gl-intro">{{ . }}</div>{{ end }}
+
+  {{- $cur := "" }}
+  <dl class="gl-list" data-gl-list>
+    {{- range $terms }}
+    {{- $l := substr .Title 0 1 }}
+    {{- if ne $l $cur }}{{ $cur = $l }}<div class="gl-letter" id="gl-{{ $l }}">{{ $l }}</div>{{ end }}
+    <div class="gl-item" data-gl-text="{{ lower (printf "%s %s %s" .Title (.Params.english | default "") (delimit (.Params.also | default slice) " ")) }}">
+      <dt><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.english }} <span class="gl-en" lang="en">{{ . }}</span>{{ end }}{{ with .Params.pos }} <span class="gl-pos">{{ . }}</span>{{ end }}</dt>
+      <dd>{{ .Summary | plainify | truncate 180 }}</dd>
+    </div>
+    {{- end }}
+  </dl>
+  <p class="gl-empty muted" data-gl-empty hidden>{{ i18n "noTerm" }}</p>
+</div>
+{{- $items := slice }}
+{{- range $terms }}{{ $items = $items | append (dict "@type" "DefinedTerm" "name" .Title "description" (.Summary | plainify) "url" .Permalink "inDefinedTermSet" $.Permalink) }}{{ end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "DefinedTermSet" "@id" .Permalink "name" .Title "description" (.Description | default "") "url" .Permalink "inLanguage" site.Language.LanguageCode "creator" (dict "@id" (printf "%s#person" (index site.Sites 0).Home.Permalink)) "hasDefinedTerm" $items | jsonify | safeJS }}</script>
+{{ end }}

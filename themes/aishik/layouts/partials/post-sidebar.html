@@ -1,0 +1,54 @@
+{{- /* Sidebar for single posts: contents, author, tags, recent writing. */ -}}
+{{- $toc := .Scratch.Get "hasToc" -}}
+{{- $a := cond (eq site.Language.Lang "bn") "অ" "A" -}}
+<aside class="post-side">
+  {{- if $toc }}
+  <div class="side-card toc" aria-label="{{ i18n "toc" }}">
+    <details open>
+      <summary>{{ partial "icon.html" "list" }} {{ i18n "toc" }}</summary>
+      {{ .TableOfContents }}
+    </details>
+  </div>
+  {{- end }}
+
+  <div class="side-card side-tools">
+    <h2 class="side-title">{{ partial "icon.html" "sparkle" }} {{ i18n "readerTools" }}</h2>
+    <div class="rp-row" role="group" aria-label="{{ i18n "readerTools" }}">
+      <button type="button" class="rp-btn" data-rp="dec" title="{{ i18n "fontSmaller" }}" aria-label="{{ i18n "fontSmaller" }}">{{ $a }}−</button>
+      <button type="button" class="rp-btn" data-rp="inc" title="{{ i18n "fontLarger" }}" aria-label="{{ i18n "fontLarger" }}">{{ $a }}+</button>
+      <button type="button" class="rp-btn" data-rp="loose" aria-pressed="false" title="{{ i18n "lineSpacing" }}" aria-label="{{ i18n "lineSpacing" }}">{{ partial "icon.html" "list" }}</button>
+      <button type="button" class="rp-btn" data-rp="focus" aria-pressed="false" title="{{ i18n "focusMode" }}" aria-label="{{ i18n "focusMode" }}">{{ partial "icon.html" "layers" }}</button>
+      <button type="button" class="rp-btn" data-rp="reset" title="{{ i18n "resetPrefs" }}" aria-label="{{ i18n "resetPrefs" }}">↺</button>
+    </div>
+    <button type="button" class="btn btn-sm side-cite" data-pcite-open>{{ partial "icon.html" "message" }} {{ i18n "citeThis" }}</button>
+  </div>
+
+  <div class="side-card side-author">
+    <a class="side-author-head" href="{{ "about/" | relLangURL }}">
+      <img src="/uploads/Aishik_Rehman.svg" alt="" width="52" height="52" loading="lazy">
+      <span><strong>{{ site.Title }}</strong><small>{{ site.Params.subtitle }}</small></span>
+    </a>
+    <p>{{ site.Params.description }}</p>
+    {{ partial "social.html" . }}
+  </div>
+
+  {{- with .GetTerms "tags" }}
+  <div class="side-card">
+    <h2 class="side-title">{{ partial "icon.html" "hash" }} {{ i18n "tags" }}</h2>
+    <ul class="side-tags">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>
+  </div>
+  {{- end }}
+
+  {{- $recent := where (where site.RegularPages "Section" "posts") "Permalink" "ne" .Permalink | first 4 }}
+  {{- with $recent }}
+  <div class="side-card">
+    <h2 class="side-title">{{ partial "icon.html" "clock" }} {{ i18n "recentPosts" }}</h2>
+    <ol class="side-recent">
+      {{- range . }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time></li>
+      {{- end }}
+    </ol>
+    <a class="side-more" href="{{ "posts/" | relLangURL }}">{{ i18n "allPosts" }} {{ partial "icon.html" "arrow-right" }}</a>
+  </div>
+  {{- end }}
+</aside>

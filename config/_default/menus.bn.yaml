@@ -3,6 +3,22 @@ main:
     identifier: posts
     url: /posts/
     weight: 1
+  - name: সব লেখা
+    parent: posts
+    url: /posts/
+    weight: 1
+  - name: সিরিজ
+    parent: posts
+    url: /series/
+    weight: 2
+  - name: আর্কাইভ
+    parent: posts
+    url: /archive/
+    weight: 3
+  - name: ট্যাগ
+    parent: posts
+    url: /tags/
+    weight: 4
   - name: সাহিত্য
     identifier: literature
     url: /literature/
@@ -15,14 +31,38 @@ main:
     identifier: projects
     url: /projects/
     weight: 4
-  - name: টুলস
-    identifier: tools
+  - name: সব প্রকল্প
+    parent: projects
+    url: /projects/
+    weight: 1
+  - name: বাংলা টুলস
+    parent: projects
     url: /tools/
-    weight: 5
+    weight: 2
   - name: পরিচিতি
     identifier: about
     url: /about/
     weight: 6
+  - name: আমার পরিচয়
+    parent: about
+    url: /about/
+    weight: 1
+  - name: এখন যা করছি
+    parent: about
+    url: /now/
+    weight: 2
+  - name: উইকিমিডিয়া
+    parent: about
+    url: /about/wikimedia/
+    weight: 3
+  - name: খেড়োখাতা
+    parent: about
+    url: /about/kherokhata/
+    weight: 4
+  - name: ছবিটবি
+    parent: about
+    url: /about/gallery/
+    weight: 5
   - name: যোগাযোগ
     identifier: contact
     url: /contact/
@@ -45,28 +85,10 @@ about:
 footer:
   - name: এখন
     url: /now/
-    weight: 5
-  - name: বাংলা টুলস
-    url: /tools/
-    weight: 5
-  - name: সাহিত্য
-    url: /literature/
-    weight: 2
-  - name: গবেষণা
-    url: /research/
-    weight: 2
-  - name: সমস্ত লেখা
-    url: /posts/
     weight: 1
   - name: আর্কাইভ
     url: /archive/
     weight: 2
-  - name: ট্যাগ
-    url: /tags/
-    weight: 3
-  - name: প্রকল্প
-    url: /projects/
-    weight: 4
   - name: যোগাযোগ
     url: /contact/
-    weight: 5
+    weight: 3

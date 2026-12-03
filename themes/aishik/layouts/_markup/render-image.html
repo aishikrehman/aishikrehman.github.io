@@ -1,1 +1,20 @@
-<img src="{{ .Destination | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- /* Images: page-bundle or assets/ images get WebP srcset + width/height; others pass through lazy-loaded. */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $img := "" -}}
+{{- if not $u.IsAbs -}}
+  {{- with .Page.Resources.Get $u.Path }}{{ $img = . }}{{ else }}{{ with resources.Get (strings.TrimPrefix "/" $u.Path) }}{{ $img = . }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $alt := .Text | plainify -}}
+{{- if and $img (in (slice "jpeg" "png" "webp") $img.MediaType.SubType) -}}
+  {{- $sizes := slice -}}
+  {{- range slice 480 800 1200 1600 }}{{ if le . $img.Width }}{{ $sizes = $sizes | append . }}{{ end }}{{ end -}}
+  {{- if not $sizes }}{{ $sizes = slice $img.Width }}{{ end -}}
+  {{- $set := slice -}}
+  {{- range $sizes }}{{ $r := $img.Resize (printf "%dx webp q82" .) }}{{ $set = $set | append (printf "%s %dw" $r.RelPermalink $r.Width) }}{{ end -}}
+  {{- $fallback := $img.Resize (printf "%dx webp q82" (index $sizes (sub (len $sizes) 1))) -}}
+<img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="(max-width: 800px) 100vw, 760px" width="{{ $fallback.Width }}" height="{{ $fallback.Height }}" alt="{{ $alt }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- else if $img -}}
+<img src="{{ $img.RelPermalink }}" alt="{{ $alt }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- else -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ $alt }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- end -}}

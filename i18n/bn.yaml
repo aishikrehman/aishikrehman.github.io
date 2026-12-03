@@ -125,8 +125,6 @@ exploreProjects: অভিধান, টুল আর ওপেন সোর্�
 
 series: সিরিজ
 seriesPart: "পর্ব {{ .N }} / {{ .Total }}"
-comments: মন্তব্য
-commentsNote: মন্তব্য করতে GitHub অ্যাকাউন্ট লাগবে।
 shareSelection: নির্বাচিত অংশ শেয়ার
 wmLive: উইকিমিডিয়ায় অবদান (সরাসরি)
 wmTotalEdits: মোট সম্পাদনা
@@ -150,3 +148,16 @@ profiles: প্রোফাইল
 tools: বাংলা টুলস
 exploreTools: বঙ্গাব্দ, সংখ্যা, বর্ণ গণনা আর ইউনিকোড টুল
 education: শিক্ষা
+lineSpacing: লাইনের ফাঁক
+focusMode: মনোযোগ মোড
+resetPrefs: আগের মতো
+citeThis: এই লেখা উদ্ধৃত করুন
+glossary: শব্দকোষ
+termsCount: "{{ .Count }}টি শব্দ"
+findTerm: শব্দ খুঁজুন…
+jumpLetter: বর্ণ অনুযায়ী
+noTerm: এমন কোনো শব্দ পাওয়া যায়নি।
+wordOfDay: আজকের শব্দ
+example: উদাহরণ
+seeAlso: আরও দেখুন
+allTerms: সব শব্দ

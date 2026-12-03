@@ -441,3 +441,150 @@ if (topbar) {
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 }
+
+/* ---------- v5: reader settings, lightbox, footnote popovers, term tips, cite, offline ---------- */
+// Reader settings for posts: font size, line spacing, focus mode (saved per browser)
+const art = $(".has-side");
+if (art) {
+  const prose = $(".prose", art);
+  const st = JSON.parse(localStorage.getItem("readPrefs") || "{}");
+  const apply = () => {
+    prose.style.fontSize = st.size ? st.size + "rem" : "";
+    art.classList.toggle("loose", !!st.loose);
+    document.body.classList.toggle("focus-read", !!st.focus);
+    $$("[data-rp='loose']").forEach((b) => b.setAttribute("aria-pressed", !!st.loose));
+    $$("[data-rp='focus']").forEach((b) => b.setAttribute("aria-pressed", !!st.focus));
+    localStorage.setItem("readPrefs", JSON.stringify(st));
+  };
+  apply();
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-rp]");
+    if (!b) return;
+    const k = b.dataset.rp;
+    if (k === "inc" || k === "dec") st.size = Math.min(1.5, Math.max(0.95, (st.size || 1.12) + (k === "inc" ? 0.06 : -0.06)));
+    else if (k === "reset") { delete st.size; delete st.loose; delete st.focus; }
+    else st[k] = !st[k];
+    apply();
+  });
+}
+
+// Lightbox for images inside articles
+const zoomables = $$(".prose img, .lit-body img").filter((i) => !i.closest("a"));
+if (zoomables.length) {
+  const lb = document.createElement("div");
+  lb.className = "lightbox";
+  lb.hidden = true;
+  lb.setAttribute("role", "dialog");
+  lb.setAttribute("aria-modal", "true");
+  lb.innerHTML = '<button type="button" class="lightbox-x" aria-label="Close">&times;</button><figure><img alt=""><figcaption></figcaption></figure>';
+  document.body.append(lb);
+  const big = $("img", lb), cap = $("figcaption", lb);
+  const close = () => { lb.classList.remove("open"); setTimeout(() => (lb.hidden = true), 200); };
+  const arm = (img) => { if (img.clientWidth >= 120) img.classList.add("zoomable"); };
+  zoomables.forEach((img) => {
+    img.complete ? arm(img) : img.addEventListener("load", () => arm(img), { once: true });
+    img.addEventListener("click", () => {
+      if (!img.classList.contains("zoomable")) return;
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      const fc = img.closest("figure")?.querySelector("figcaption");
+      cap.textContent = fc ? fc.textContent : img.alt || "";
+      cap.hidden = !cap.textContent;
+      lb.hidden = false;
+      requestAnimationFrame(() => lb.classList.add("open"));
+    });
+  });
+  lb.addEventListener("click", (e) => { if (e.target !== big) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lb.hidden) close(); });
+}
+
+// Footnotes: show the note in a popover next to the number
+const fnRefs = $$(".prose a.footnote-ref, .prose sup a[href^='#fn']");
+if (fnRefs.length) {
+  const pop = document.createElement("div");
+  pop.className = "fn-pop";
+  pop.hidden = true;
+  document.body.append(pop);
+  let cur = null;
+  const hide = () => { pop.hidden = true; cur = null; };
+  fnRefs.forEach((a) => {
+    a.addEventListener("click", (e) => {
+      const li = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+      if (!li) return;
+      e.preventDefault();
+      if (cur === a) return hide();
+      cur = a;
+      const c = li.cloneNode(true);
+      $$(".footnote-backref", c).forEach((x) => x.remove());
+      pop.innerHTML = '<span class="fn-pop-n">' + a.textContent + "</span>" + c.innerHTML;
+      pop.hidden = false;
+      const r = a.getBoundingClientRect();
+      const w = Math.min(360, innerWidth - 24);
+      pop.style.width = w + "px";
+      pop.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + scrollX - w / 2)) + "px";
+      pop.style.top = r.bottom + scrollY + 8 + "px";
+    });
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".fn-pop, a.footnote-ref, sup a[href^='#fn']")) hide(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+}
+
+// Glossary term tooltips (shortcode "term"): tap to toggle on touch screens
+$$(".term[data-def]").forEach((t) => {
+  t.addEventListener("click", (e) => {
+    if (matchMedia("(hover: hover)").matches) return;
+    e.preventDefault();
+    $$(".term.show").forEach((o) => o !== t && o.classList.remove("show"));
+    t.classList.toggle("show");
+  });
+});
+
+// Citation modal for posts
+const pc = $("#postCite");
+if (pc) {
+  $$("[data-pcite-open]").forEach((b) => b.addEventListener("click", () => (pc.hidden = false)));
+  $$("[data-pcite-close]", pc).forEach((b) => b.addEventListener("click", () => (pc.hidden = true)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") pc.hidden = true; });
+}
+
+// Offline reading: service worker on the live site only
+if ("serviceWorker" in navigator && location.protocol === "https:" && !/localhost|127\.0\.0\.1/.test(location.hostname)) {
+  addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+}
+
+/* ---------- v6: menu dropdowns, glossary filter, word of the day ---------- */
+$$(".nav .sub-toggle").forEach((b) =>
+  b.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const li = b.closest(".has-sub");
+    const open = !li.classList.contains("open");
+    $$(".nav .has-sub.open").forEach((o) => { o.classList.remove("open"); $(".sub-toggle", o).setAttribute("aria-expanded", "false"); });
+    li.classList.toggle("open", open);
+    b.setAttribute("aria-expanded", open);
+  })
+);
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".nav .has-sub")) $$(".nav .has-sub.open").forEach((o) => { o.classList.remove("open"); $(".sub-toggle", o).setAttribute("aria-expanded", "false"); });
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") $$(".nav .has-sub.open").forEach((o) => o.classList.remove("open")); });
+
+const glIn = $("[data-gl-filter]");
+if (glIn) {
+  const items = $$(".gl-item"), letters = $$(".gl-letter"), empty = $("[data-gl-empty]");
+  glIn.addEventListener("input", () => {
+    const q = glIn.value.trim().toLowerCase();
+    let n = 0;
+    items.forEach((it) => { const hit = !q || it.dataset.glText.includes(q) || it.textContent.toLowerCase().includes(q); it.hidden = !hit; n += hit; });
+    letters.forEach((l) => (l.hidden = !!q));
+    empty.hidden = n > 0;
+  });
+}
+
+$$("[data-wotd]").forEach((w) => {
+  const items = $$(".wotd-item", w);
+  if (items.length < 2) return;
+  const d = new Date();
+  const day = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 0, 1)) / 864e5);
+  const pick = ((day % items.length) + items.length) % items.length;
+  items.forEach((it, i) => (it.hidden = i !== pick));
+});

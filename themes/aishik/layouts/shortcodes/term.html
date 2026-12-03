@@ -1,0 +1,10 @@
+{{- /* Usage: {{< term "পরিভাষা" >}} or {{< term "lexeme" >}}shown text{{< /term >}} — links a glossary entry with a hover definition. */ -}}
+{{- $key := .Get 0 -}}
+{{- $label := .Inner | default $key -}}
+{{- $pg := site.GetPage (printf "/glossary/%s" ($key | urlize)) -}}
+{{- if not $pg }}{{ range where site.RegularPages "Section" "glossary" }}{{ if or (eq .Title $key) (eq (lower (.Params.english | default "")) (lower $key)) }}{{ $pg = . }}{{ end }}{{ end }}{{ end -}}
+{{- with $pg -}}
+<a class="term" href="{{ .RelPermalink }}" data-def="{{ .Summary | plainify | truncate 140 }}">{{ $label | markdownify }}</a>
+{{- else -}}
+{{ $label | markdownify }}
+{{- end -}}

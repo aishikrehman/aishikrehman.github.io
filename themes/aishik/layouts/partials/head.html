@@ -14,7 +14,7 @@
 <meta name="google-site-verification" content="{{ site.Params.google_site_verification }}">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#103b2b">
-{{- $noindex := or .Draft (eq .Kind "404") (eq .Layout "search") (and (eq .Kind "term") (lt (len .Pages) 2)) -}}
+{{- $noindex := or .Draft .Params.noindex (eq .Kind "404") (eq .Layout "search") (and (eq .Kind "term") (lt (len .Pages) 2)) -}}
 <meta name="robots" content="{{ if $noindex }}noindex, follow{{ else }}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{{ end }}">
 <link rel="canonical" href="{{ .Permalink }}">
 <link rel="me" href="{{ site.Params.author.social.github }}">
@@ -68,8 +68,16 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+{{- $fonts := "https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" }}
+<link rel="preload" as="style" href="{{ $fonts }}">
+<link rel="stylesheet" href="{{ $fonts }}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{{ $fonts }}"></noscript>
 {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- with site.Params.verification }}
+{{- with .google }}<meta name="google-site-verification" content="{{ . }}">{{ end }}
+{{- with .bing }}<meta name="msvalidate.01" content="{{ . }}">{{ end }}
+{{- with .yandex }}<meta name="yandex-verification" content="{{ . }}">{{ end }}
+{{- end }}
 {{- .Scratch.Set "seoDesc" $desc }}{{ .Scratch.Set "seoImg" $img }}
 {{- partial "seo-schema.html" . }}

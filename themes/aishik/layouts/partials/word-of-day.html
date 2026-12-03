@@ -1,0 +1,15 @@
+{{- /* Word of the day: every published glossary term is rendered; JS shows the one for today's date. */ -}}
+{{- $terms := sort (where site.RegularPages "Section" "glossary") "Title" -}}
+{{- with $terms }}
+<section class="wotd" data-wotd>
+  <div class="wotd-label">{{ partial "icon.html" "sparkle" }} {{ i18n "wordOfDay" }}</div>
+  {{- range $i, $t := . }}
+  <a class="wotd-item" href="{{ $t.RelPermalink }}"{{ if $i }} hidden{{ end }}>
+    <strong class="wotd-word">{{ $t.Title }}</strong>
+    {{- with $t.Params.english }} <span class="gl-en" lang="en">{{ . }}</span>{{ end }}
+    {{- with $t.Params.pos }} <span class="gl-pos">{{ . }}</span>{{ end }}
+    <span class="wotd-def">{{ $t.Summary | plainify | truncate 160 }}</span>
+  </a>
+  {{- end }}
+</section>
+{{- end }}

@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- $isPost := eq .Section "posts" -}}
 {{- $toc := and $isPost (gt (len (findRE "<h[23]" .Content)) 1) -}}
-<article class="article{{ if $toc }} has-toc{{ end }}" data-article>
+<article class="article{{ if $isPost }} has-toc has-side{{ end }}" data-article>
   <header class="article-head">
     <div class="container narrow">
       {{ partial "breadcrumb.html" . }}
@@ -39,14 +39,7 @@
   </header>
 
   <div class="container article-grid">
-    {{- if $toc }}
-    <aside class="toc" aria-label="{{ i18n "toc" }}">
-      <details open>
-        <summary>{{ partial "icon.html" "list" }} {{ i18n "toc" }}</summary>
-        {{ .TableOfContents }}
-      </details>
-    </aside>
-    {{- end }}
+    {{- if $isPost }}{{ .Scratch.Set "hasToc" $toc }}{{ partial "post-sidebar.html" . }}{{ end }}
     <div class="prose" data-quotable>
       {{- if $isPost }}{{ partial "series-box.html" . }}{{ end }}
       {{ .Content }}
@@ -82,4 +75,5 @@
   </footer>
   {{- end }}
 </article>
+{{- if $isPost }}{{ partial "post-cite.html" . }}{{ end }}
 {{ end }}

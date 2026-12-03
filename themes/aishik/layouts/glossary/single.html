@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{- $p := .Params -}}
+<article class="term-page" data-article>
+  <div class="container narrow">
+    {{ partial "breadcrumb.html" . }}
+    <header class="term-head post-panel">
+      {{ partial "sparkles.html" . }}
+      <span class="article-kicker">{{ i18n "glossary" }}</span>
+      <h1 class="term-word"><span class="ink">{{ .Title }}{{ partial "squiggle.html" . }}</span></h1>
+      <p class="term-meta">
+        {{- with $p.pronunciation }}<span class="term-ipa">/{{ . }}/</span>{{ end }}
+        {{- with $p.pos }}<span class="gl-pos">{{ . }}</span>{{ end }}
+        {{- with $p.english }}<span class="gl-en" lang="en">{{ . }}</span>{{ end }}
+      </p>
+    </header>
+
+    <div class="prose term-body" data-quotable>
+      {{ .Content }}
+      {{- with $p.example }}
+      <blockquote class="term-example"><span>{{ i18n "example" }}</span>{{ . | markdownify }}</blockquote>
+      {{- end }}
+    </div>
+
+    {{- with $p.also }}
+    <p class="term-also"><strong>{{ i18n "seeAlso" }}:</strong>
+      {{- range $i, $t := . }}{{ if $i }}, {{ end }}{{ $hit := index (where (where site.RegularPages "Section" "glossary") "Title" $t) 0 }}{{ with $hit }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}{{ $t }}{{ end }}{{ end }}
+    </p>
+    {{- end }}
+
+    <nav class="pager">
+      {{- with .PrevInSection }}<a class="pager-item" href="{{ .RelPermalink }}"><small>{{ partial "icon.html" "arrow-left" }}</small><strong>{{ .Title }}</strong></a>{{ else }}<span></span>{{ end }}
+      {{- with .NextInSection }}<a class="pager-item pager-next" href="{{ .RelPermalink }}"><small>{{ partial "icon.html" "arrow-right" }}</small><strong>{{ .Title }}</strong></a>{{ end }}
+    </nav>
+    <p><a class="btn btn-sm" href="{{ .Parent.RelPermalink }}">{{ partial "icon.html" "book" }} {{ i18n "allTerms" }}</a></p>
+  </div>
+</article>
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "DefinedTerm" "@id" .Permalink "name" .Title "alternateName" ($p.english | default "") "description" (.Summary | plainify) "url" .Permalink "inLanguage" site.Language.LanguageCode "inDefinedTermSet" (dict "@type" "DefinedTermSet" "@id" .Parent.Permalink "name" .Parent.Title) | jsonify | safeJS }}</script>
+{{ end }}

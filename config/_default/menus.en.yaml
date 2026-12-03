@@ -3,6 +3,22 @@ main:
     identifier: posts
     url: /posts/
     weight: 1
+  - name: All writing
+    parent: posts
+    url: /posts/
+    weight: 1
+  - name: Series
+    parent: posts
+    url: /series/
+    weight: 2
+  - name: Archive
+    parent: posts
+    url: /archive/
+    weight: 3
+  - name: Tags
+    parent: posts
+    url: /tags/
+    weight: 4
   - name: Literature
     identifier: literature
     url: /literature/
@@ -15,14 +31,38 @@ main:
     identifier: projects
     url: /projects/
     weight: 4
-  - name: Tools
-    identifier: tools
+  - name: All projects
+    parent: projects
+    url: /projects/
+    weight: 1
+  - name: Bengali tools
+    parent: projects
     url: /tools/
-    weight: 5
+    weight: 2
   - name: About
     identifier: about
     url: /about/
     weight: 6
+  - name: About me
+    parent: about
+    url: /about/
+    weight: 1
+  - name: Now
+    parent: about
+    url: /now/
+    weight: 2
+  - name: Wikimedia
+    parent: about
+    url: /about/wikimedia/
+    weight: 3
+  - name: Resume
+    parent: about
+    url: /about/resume/
+    weight: 4
+  - name: Gallery
+    parent: about
+    url: /about/gallery/
+    weight: 5
   - name: Contact
     identifier: contact
     url: /contact/
@@ -45,28 +85,10 @@ about:
 footer:
   - name: Now
     url: /now/
-    weight: 5
-  - name: Bengali tools
-    url: /tools/
-    weight: 5
-  - name: Literature
-    url: /literature/
-    weight: 2
-  - name: Research
-    url: /research/
-    weight: 2
-  - name: All writing
-    url: /posts/
     weight: 1
   - name: Archive
     url: /archive/
     weight: 2
-  - name: Tags
-    url: /tags/
-    weight: 3
-  - name: Projects
-    url: /projects/
-    weight: 4
   - name: Contact
     url: /contact/
-    weight: 5
+    weight: 3

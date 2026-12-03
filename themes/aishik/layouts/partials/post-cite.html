@@ -1,0 +1,23 @@
+{{- /* "Cite this" modal for posts: APA 7, MLA 9, BibTeX. */ -}}
+{{- $fam := site.Params.citeFamily | default "Rehman" -}}
+{{- $giv := site.Params.citeGiven | default "Aishik" -}}
+{{- $d := .Date -}}
+{{- $site := "aishik.bd" -}}
+{{- $apa := printf "%s, %s. (%s). %s. %s. %s" $fam (substr $giv 0 1) ($d.Format "2006, January 2") .Title $site .Permalink -}}
+{{- $mla := printf "%s, %s. “%s.” %s, %s, %s." $fam $giv .Title $site ($d.Format "2 Jan. 2006") .Permalink -}}
+{{- $key := printf "%s%s%s" (lower $fam) ($d.Format "2006") (.File.ContentBaseName | urlize | replaceRE "[^a-z0-9]" "" | truncate 16 "") -}}
+{{- $bib := printf "@online{%s,\n  author  = {%s, %s},\n  title   = {%s},\n  year    = {%s},\n  month   = {%s},\n  url     = {%s},\n  urldate = {%s},\n  langid  = {%s}\n}" $key $fam $giv .Title ($d.Format "2006") (lower ($d.Format "Jan")) .Permalink (now.Format "2006-01-02") (cond (eq site.Language.Lang "bn") "bengali" "english") -}}
+<div class="search-modal" id="postCite" hidden role="dialog" aria-modal="true" aria-label="{{ i18n "citeThis" }}">
+  <div class="search-backdrop" data-pcite-close></div>
+  <div class="search-panel cite-panel">
+    <div class="cite-head"><strong>{{ i18n "citeThis" }}</strong><button type="button" class="icon-btn" data-pcite-close aria-label="{{ i18n "close" }}">{{ partial "icon.html" "x" }}</button></div>
+    <div class="cite-body">
+      <h3>APA</h3>
+      <div class="cite-box"><p>{{ $apa }}</p><button type="button" class="icon-btn" data-copy="{{ $apa }}" title="{{ i18n "copyLink" }}">{{ partial "icon.html" "copy" }}</button></div>
+      <h3>MLA</h3>
+      <div class="cite-box"><p>{{ $mla }}</p><button type="button" class="icon-btn" data-copy="{{ $mla }}" title="{{ i18n "copyLink" }}">{{ partial "icon.html" "copy" }}</button></div>
+      <h3>BibTeX</h3>
+      <div class="cite-box"><pre>{{ $bib }}</pre><button type="button" class="icon-btn" data-copy="{{ $bib }}" title="{{ i18n "copyLink" }}">{{ partial "icon.html" "copy" }}</button></div>
+    </div>
+  </div>
+</div>

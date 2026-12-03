@@ -78,7 +78,15 @@ params:
       - "https://bn.wiktionary.org/wiki/User:Aishik_Rehman"
   # Cloudflare Web Analytics beacon token (leave empty if enabled automatically in Cloudflare)
   cfAnalyticsToken: ""
+  # Search engine ownership codes: paste the content="" value from Google Search Console / Bing Webmaster
+  verification:
+    google: ""
+    bing: ""
+    yandex: ""
   wikimediaUser: Aishik Rehman
+  # Name used in the "Cite this" box
+  citeFamily: Rehman
+  citeGiven: Aishik
   github:
     user: aishikrehman
     repo: aishikrehman.github.io
