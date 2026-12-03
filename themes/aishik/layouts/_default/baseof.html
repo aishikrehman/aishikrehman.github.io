@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="{{ .Language.LanguageCode }}" dir="{{ .Language.LanguageDirection | default "ltr" }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body class="kind-{{ .Kind }}{{ with .Section }} section-{{ . }}{{ end }} lang-{{ .Language.Lang }}">
+  {{ partial "header.html" . }}
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  {{ partial "search-modal.html" . }}
+  <button class="to-top icon-btn" type="button" id="toTop" aria-label="{{ i18n "backToTop" }}" title="{{ i18n "backToTop" }}" hidden>{{ partial "icon.html" "arrow-up" }}</button>
+  {{- $js := resources.Get "js/main.js" | js.Build (dict "minify" true) | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" defer
+    data-index="{{ "search-index.json" | relLangURL }}"
+    data-copied="{{ i18n "copied" }}"
+    data-no-results="{{ i18n "searchNoResults" (dict "Query" "%q") }}"
+    data-results="{{ i18n "searchResults" (dict "Count" "%n") }}"
+    data-hint="{{ i18n "searchHint" }}"
+    data-lang="{{ .Language.Lang }}"></script>
+</body>
+</html>

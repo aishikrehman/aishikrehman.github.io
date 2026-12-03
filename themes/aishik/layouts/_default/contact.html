@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{ partial "page-header.html" (dict "page" . "icon" "mail") }}
+<div class="container section-tight contact-grid">
+  <form class="card form" action="{{ site.Params.contactForm.endpoint }}" method="POST">
+    <p class="muted">{{ i18n "contactLead" }}</p>
+    <input type="hidden" name="access_key" value="{{ site.Params.contactForm.accessKey }}">
+    <input type="hidden" name="redirect" value="{{ site.Home.Permalink }}">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+    <label>{{ i18n "name" }}<input type="text" name="name" required autocomplete="name"></label>
+    <label>{{ i18n "email" }}<input type="email" name="email" required autocomplete="email"></label>
+    <label>{{ i18n "message" }}<textarea name="message" rows="7" required></textarea></label>
+    <button class="btn btn-primary btn-lg" type="submit">{{ partial "icon.html" "mail" }} {{ i18n "sendMessage" }}</button>
+  </form>
+  <aside class="stack">
+    <section class="card">
+      <h2 class="card-title">{{ i18n "orEmail" }}</h2>
+      <p><a class="big-link" href="mailto:{{ site.Params.author.email }}">{{ partial "icon.html" "mail" }} {{ site.Params.author.email }}</a></p>
+      <p class="muted">{{ partial "icon.html" "pin" }} {{ i18n "location" }}</p>
+    </section>
+    <section class="card">
+      <h2 class="card-title">{{ i18n "elsewhere" }}</h2>
+      {{ partial "social.html" . }}
+    </section>
+  </aside>
+</div>
+{{ end }}

@@ -1,0 +1,7 @@
+name = "Aishik"
+license = "MIT"
+description = "Bilingual personal site theme for aishik.bd — profile, writing, projects, search."
+min_version = "0.147.0"
+[author]
+  name = "Aishik Rehman"
+  homepage = "https://aishik.bd/"

@@ -1,0 +1,5 @@
+<div class="callout callout-warn" role="note">
+  <strong class="callout-title">Investigate</strong>
+  {{ with .Get 1 }}<p>{{ . }}</p>{{ end }}
+  <div>{{ .Inner | markdownify }}</div>
+</div>

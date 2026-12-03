@@ -1,0 +1,68 @@
+{{ define "main" }}
+{{- $isPost := eq .Section "posts" -}}
+{{- $toc := and $isPost (gt (len (findRE "<h[23]" .Content)) 1) -}}
+<article class="article{{ if $toc }} has-toc{{ end }}" data-article>
+  <header class="article-head">
+    <div class="container narrow">
+      {{ partial "breadcrumb.html" . }}
+      <h1 class="article-title">{{ .Title }}</h1>
+      {{- if $isPost }}
+      <div class="byline">
+        <img src="/uploads/Aishik_Rehman.svg" alt="" width="36" height="36">
+        <div>
+          <a class="byline-name" href="{{ "about/" | relLangURL }}">{{ site.Params.author.name }}</a>
+          <div class="byline-meta">
+            {{- if not .Date.IsZero }}<span>{{ partial "icon.html" "calendar" }} <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time></span>{{ end }}
+            <span>{{ partial "icon.html" "clock" }} {{ partial "reading-time.html" . }}</span>
+            <span>{{ partial "num.html" .WordCount }} {{ i18n "words" }}</span>
+          </div>
+        </div>
+      </div>
+      {{ partial "tags.html" . }}
+      {{- end }}
+    </div>
+  </header>
+
+  <div class="container article-grid">
+    {{- if $toc }}
+    <aside class="toc" aria-label="{{ i18n "toc" }}">
+      <details open>
+        <summary>{{ partial "icon.html" "list" }} {{ i18n "toc" }}</summary>
+        {{ .TableOfContents }}
+      </details>
+    </aside>
+    {{- end }}
+    <div class="prose">
+      {{ .Content }}
+    </div>
+  </div>
+
+  {{- if $isPost }}
+  <footer class="container narrow article-foot">
+    <div class="share">
+      <span class="share-label">{{ i18n "share" }}</span>
+      <a class="icon-btn" href="https://www.facebook.com/sharer/sharer.php?u={{ .Permalink | urlquery }}" target="_blank" rel="noopener" aria-label="Facebook">{{ partial "icon.html" "facebook" }}</a>
+      <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ .Permalink | urlquery }}" target="_blank" rel="noopener" aria-label="LinkedIn">{{ partial "icon.html" "linkedin" }}</a>
+      <a class="icon-btn" href="https://x.com/intent/post?url={{ .Permalink | urlquery }}&text={{ .Title | urlquery }}" target="_blank" rel="noopener" aria-label="X">{{ partial "icon.html" "x-social" }}</a>
+      <button class="icon-btn" type="button" data-copy="{{ .Permalink }}" aria-label="{{ i18n "copyLink" }}" title="{{ i18n "copyLink" }}">{{ partial "icon.html" "link" }}</button>
+      {{- with .File }}
+      <a class="edit-link" href="https://github.com/{{ site.Params.github.user }}/{{ site.Params.github.repo }}/edit/{{ site.Params.github.branch }}/content/{{ site.Language.Lang }}/{{ replace .Path "\\" "/" | strings.TrimPrefix "/" }}" target="_blank" rel="noopener">{{ partial "icon.html" "pencil" }} {{ i18n "editOnGithub" }}</a>
+      {{- end }}
+    </div>
+
+    <nav class="pager">
+      {{- with .PrevInSection }}<a class="pager-item" href="{{ .RelPermalink }}"><small>{{ partial "icon.html" "arrow-left" }} {{ i18n "prevPost" }}</small><strong>{{ .Title }}</strong></a>{{ else }}<span></span>{{ end }}
+      {{- with .NextInSection }}<a class="pager-item pager-next" href="{{ .RelPermalink }}"><small>{{ i18n "nextPost" }} {{ partial "icon.html" "arrow-right" }}</small><strong>{{ .Title }}</strong></a>{{ end }}
+    </nav>
+
+    {{- $related := .Site.RegularPages.Related . | first 3 }}
+    {{- with $related }}
+    <section class="related">
+      <h2>{{ i18n "relatedPosts" }}</h2>
+      <div class="box">{{ range . }}{{ partial "post-row.html" . }}{{ end }}</div>
+    </section>
+    {{- end }}
+  </footer>
+  {{- end }}
+</article>
+{{ end }}

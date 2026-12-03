@@ -1,0 +1,22 @@
+{{- $lang := site.Language.Lang -}}
+{{- $u := .url | default "" -}}
+{{- with .page }}{{ $u = relLangURL . }}{{ end -}}
+{{- $status := .status | default "live" -}}
+<article class="repo-card status-{{ $status }}">
+  <div class="repo-head">
+    {{ partial "icon.html" "repo" }}
+    {{- if and $u (ne $status "planned") }}
+    <a class="repo-name" href="{{ $u }}"{{ if hasPrefix $u "http" }} target="_blank" rel="noopener"{{ end }}>{{ index .name $lang }}</a>
+    {{- else if and .repo (ne $status "planned") }}
+    <a class="repo-name" href="{{ .repo }}" target="_blank" rel="noopener">{{ index .name $lang }}</a>
+    {{- else }}
+    <span class="repo-name">{{ index .name $lang }}</span>
+    {{- end }}
+    <span class="pill pill-{{ $status }}">{{ i18n (printf "status%s" (title $status)) }}</span>
+  </div>
+  <p class="repo-desc">{{ index .desc $lang }}</p>
+  <div class="repo-foot">
+    {{- if and $u (ne $status "planned") }}<a href="{{ $u }}"{{ if hasPrefix $u "http" }} target="_blank" rel="noopener"{{ end }}>{{ partial "icon.html" "external" }} {{ i18n "visit" }}</a>{{ end }}
+    {{- with .repo }}<a href="{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "github" }} {{ i18n "source" }}</a>{{ end }}
+  </div>
+</article>

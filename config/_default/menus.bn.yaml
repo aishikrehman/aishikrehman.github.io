@@ -1,31 +1,62 @@
 main:
-  - name: নীড়
-    url: /
+  - name: লেখা
+    identifier: posts
+    url: /posts/
     weight: 1
+  - name: সাহিত্য
+    identifier: literature
+    url: /literature/
+    weight: 2
+  - name: গবেষণা
+    identifier: research
+    url: /research/
+    weight: 3
+  - name: প্রকল্প
+    identifier: projects
+    url: /projects/
+    weight: 4
   - name: পরিচিতি
+    identifier: about
+    url: /about/
+    weight: 5
+  - name: যোগাযোগ
+    identifier: contact
+    url: /contact/
+    weight: 6
+
+about:
+  - name: পরিচিতি
+    url: /about/
     weight: 1
-    url: /about/
-    parent: আমিত্ব
-  - name: প্রকাশনা/সন্দর্ভ
-    url: /about/
-    parent: আমিত্ব
-  - name: উইকিমিডিয়া
+  - name: উইকিমিডিয়া
     url: /about/wikimedia/
-    parent: আমিত্ব
-  - name: রেজিউমে
-    url: /about/
-    parent: আমিত্ব
-  - name: খেড়োখাতা
+    weight: 2
+  - name: খেড়োখাতা
     url: /about/kherokhata/
-    parent: আমিত্ব
+    weight: 3
   - name: ছবিটবি
     url: /about/gallery/
-    parent: আমিত্ব
-  - name: পোস্ট
+    weight: 4
+
+footer:
+  - name: সাহিত্য
+    url: /literature/
+    weight: 2
+  - name: গবেষণা
+    url: /research/
+    weight: 2
+  - name: সমস্ত লেখা
     url: /posts/
-    weight: 3
-  - name: যোগাযোগ
-    url: /contact/
-    parent: আমিত্ব
+    weight: 1
+  - name: আর্কাইভ
+    url: /archive/
+    weight: 2
   - name: ট্যাগ
     url: /tags/
+    weight: 3
+  - name: প্রকল্প
+    url: /projects/
+    weight: 4
+  - name: যোগাযোগ
+    url: /contact/
+    weight: 5

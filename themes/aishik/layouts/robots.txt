@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /search/
+Disallow: /en/search/
+Disallow: /search-index.json
+Disallow: /en/search-index.json
+
+Sitemap: {{ (index site.Sites 0).Home.Permalink }}sitemap.xml

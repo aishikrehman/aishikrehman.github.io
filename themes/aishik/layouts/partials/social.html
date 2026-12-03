@@ -1,0 +1,8 @@
+{{- $s := site.Params.author.social -}}
+<ul class="social">
+  {{- with $s.github }}<li><a href="{{ . }}" rel="me noopener" target="_blank" aria-label="GitHub" title="GitHub">{{ partial "icon.html" "github" }}</a></li>{{ end }}
+  {{- with $s.linkedin }}<li><a href="{{ . }}" rel="me noopener" target="_blank" aria-label="LinkedIn" title="LinkedIn">{{ partial "icon.html" "linkedin" }}</a></li>{{ end }}
+  {{- with $s.facebook }}<li><a href="{{ . }}" rel="me noopener" target="_blank" aria-label="Facebook" title="Facebook">{{ partial "icon.html" "facebook" }}</a></li>{{ end }}
+  {{- with $s.wikipedia }}<li><a href="{{ . }}" rel="me noopener" target="_blank" aria-label="Wikipedia" title="Wikipedia">{{ partial "icon.html" "wikipedia" }}</a></li>{{ end }}
+  {{- with site.Params.author.email }}<li><a href="mailto:{{ . }}" aria-label="Email" title="{{ . }}">{{ partial "icon.html" "mail" }}</a></li>{{ end }}
+</ul>

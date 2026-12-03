@@ -1,0 +1,67 @@
+{{ define "main" }}
+{{- $p := .Params -}}
+{{- $repo := $p.repo | default "" -}}
+{{- $parts := split $repo "/" -}}
+<article class="repo-page" data-repo="{{ $repo }}">
+  <header class="repo-page-head">
+    <div class="container">
+      {{ partial "breadcrumb.html" . }}
+      <div class="repo-title-row">
+        <h1 class="repo-title">
+          {{ partial "icon.html" (dict "name" "repo" "size" 22) }}
+          {{- if eq (len $parts) 2 }}<a href="https://github.com/{{ index $parts 0 }}" target="_blank" rel="noopener">{{ index $parts 0 }}</a><span class="slash">/</span><strong>{{ .Title }}</strong>{{ else }}<strong>{{ .Title }}</strong>{{ end }}
+          <span class="pill pill-{{ $p.status | default "live" }}">{{ i18n (printf "status%s" (title ($p.status | default "live"))) }}</span>
+        </h1>
+        <div class="repo-buttons">
+          {{- with $repo }}<a class="btn btn-sm" href="https://github.com/{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "star" }} Star <span class="count" data-gh="stargazers_count">–</span></a>
+          <a class="btn btn-sm" href="https://github.com/{{ . }}/fork" target="_blank" rel="noopener">{{ partial "icon.html" "fork" }} Fork <span class="count" data-gh="forks_count">–</span></a>{{ end }}
+          {{- with $p.homepage }}<a class="btn btn-sm btn-primary" href="{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "external" }} {{ i18n "visit" }}</a>{{ end }}
+        </div>
+      </div>
+      {{- with $repo }}
+      <nav class="tabs tabs-flat">
+        <a aria-current="page" href="#readme">{{ partial "icon.html" "book" }} README</a>
+        <a href="https://github.com/{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "github" }} {{ i18n "code" }}</a>
+        <a href="https://github.com/{{ . }}/issues" target="_blank" rel="noopener">{{ partial "icon.html" "circle-dot" }} Issues <span class="count" data-gh="open_issues_count">–</span></a>
+        <a href="https://github.com/{{ . }}/commits" target="_blank" rel="noopener">{{ partial "icon.html" "clock" }} {{ i18n "commits" }}</a>
+      </nav>
+      {{- end }}
+    </div>
+  </header>
+
+  <div class="container repo-layout">
+    <div class="box readme" id="readme">
+      <div class="readme-head">{{ partial "icon.html" "list" }} README.md</div>
+      <div class="prose readme-body">{{ .Content }}</div>
+    </div>
+    <aside class="stack">
+      <section class="repo-about">
+        <h2>{{ i18n "about" }}</h2>
+        <p>{{ .Description | default .Summary }}</p>
+        {{- with $p.homepage }}<p><a class="big-link" href="{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "link" }} {{ replaceRE "^https?://" "" . | strings.TrimSuffix "/" }}</a></p>{{ end }}
+        {{- with $p.topics }}<ul class="labels">{{ range . }}<li><span class="label">{{ . }}</span></li>{{ end }}</ul>{{ end }}
+        <ul class="repo-facts">
+          {{- with $p.license }}<li>{{ partial "icon.html" "scale" }} {{ . }}</li>{{ end }}
+          {{- with $repo }}<li>{{ partial "icon.html" "star" }} <span data-gh="stargazers_count">–</span> stars</li>
+          <li>{{ partial "icon.html" "eye" }} <span data-gh="subscribers_count">–</span> watching</li>
+          <li>{{ partial "icon.html" "fork" }} <span data-gh="forks_count">–</span> forks</li>
+          <li>{{ partial "icon.html" "clock" }} {{ i18n "updated" }} <span data-gh="pushed_at" data-gh-date>–</span></li>{{ end }}
+        </ul>
+      </section>
+      {{- with $p.tech }}
+      <section class="repo-about">
+        <h2>{{ i18n "techStack" }}</h2>
+        <ul class="labels">{{ range . }}<li><span class="label label-neutral">{{ . }}</span></li>{{ end }}</ul>
+      </section>
+      {{- end }}
+      {{- with $repo }}
+      <section class="repo-about" data-gh-langs hidden>
+        <h2>{{ i18n "languages" }}</h2>
+        <div class="lang-bar"></div>
+        <ul class="lang-list"></ul>
+      </section>
+      {{- end }}
+    </aside>
+  </div>
+</article>
+{{ end }}

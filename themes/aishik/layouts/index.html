@@ -1,0 +1,140 @@
+{{ define "main" }}
+{{- $lang := site.Language.Lang -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $wm := site.Data.wikimedia -}}
+{{- $roles := 0 }}{{ range $wm.campaigns }}{{ $roles = add $roles (len .roles) }}{{ end -}}
+{{- $quotes := index site.Data.quotes $lang -}}
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow">{{ i18n "heroBadge" }}</span>
+      <h1 class="hero-title">{{ site.Params.author.name }}</h1>
+      <p class="hero-lead">{{ site.Params.intro }}</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="{{ "posts/" | relLangURL }}">{{ i18n "ctaRead" }} {{ partial "icon.html" "arrow-right" }}</a>
+        <a class="btn btn-lg" href="{{ "projects/" | relLangURL }}">{{ i18n "ctaProjects" }}</a>
+      </div>
+      {{ partial "social.html" . }}
+    </div>
+
+    <aside class="mini-profile" aria-label="{{ i18n "about" }}">
+      <div class="mini-cover" aria-hidden="true"></div>
+      <img class="mini-avatar" src="/uploads/Aishik_Rehman.svg" alt="{{ site.Params.author.name }}" width="96" height="96">
+      <div class="mini-body">
+        <strong>{{ site.Params.author.name }}</strong>
+        <span>{{ site.Params.author.jobtitle }}</span>
+        <span class="muted">{{ partial "icon.html" "pin" }} {{ i18n "location" }}</span>
+      </div>
+      <dl class="mini-stats">
+        <div><dt>{{ i18n "statPosts" }}</dt><dd>{{ partial "num.html" (len $posts) }}</dd></div>
+        <div><dt>{{ i18n "statCampaigns" }}</dt><dd>{{ partial "num.html" $roles }}</dd></div>
+      </dl>
+      <a class="btn btn-block" href="{{ "about/" | relLangURL }}">{{ i18n "about" }} {{ partial "icon.html" "arrow-right" }}</a>
+    </aside>
+  </div>
+</section>
+
+{{- with $quotes }}
+<section class="quote-band">
+  <div class="container">
+    <figure class="quote" data-quotes>
+      {{ partial "icon.html" (dict "name" "quote" "size" 28) }}
+      {{- range $i, $q := . }}
+      <blockquote{{ if $i }} hidden{{ end }}>{{ $q }}</blockquote>
+      {{- end }}
+      <figcaption>— {{ site.Params.author.name }}</figcaption>
+    </figure>
+  </div>
+</section>
+{{- end }}
+
+
+{{- $types := slice
+  (dict "url" "posts/" "icon" "book" "title" (i18n "allPosts") "text" (i18n "exploreWriting") "n" (len (where site.RegularPages "Section" "posts")))
+  (dict "url" "literature/" "icon" "feather" "title" (i18n "literature") "text" (i18n "exploreLiterature") "n" (len (where site.RegularPages "Section" "literature")))
+  (dict "url" "research/" "icon" "file" "title" (i18n "research") "text" (i18n "exploreResearch") "n" (len (where site.RegularPages "Section" "research")))
+  (dict "url" "projects/" "icon" "repo" "title" (i18n "projects") "text" (i18n "exploreProjects") "n" (len site.Data.projects.groups))
+}}
+<section class="section section-explore">
+  <div class="container">
+    <div class="section-head"><h2>{{ i18n "exploreTitle" }}</h2></div>
+    <div class="explore-grid">
+      {{- range $types }}
+      <a class="explore-card" href="{{ .url | relLangURL }}">
+        <span class="explore-icon">{{ partial "icon.html" (dict "name" .icon "size" 22) }}</span>
+        <strong>{{ .title }}</strong>
+        <span>{{ .text }}</span>
+        <span class="explore-go">{{ partial "icon.html" "arrow-right" }}</span>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <div class="section-head">
+        <h2>{{ i18n "recentPosts" }}</h2>
+        <a class="more" href="{{ "posts/" | relLangURL }}">{{ i18n "allPosts" }} {{ partial "icon.html" "arrow-right" }}</a>
+      </div>
+      <div class="box">
+        {{- range first 6 $posts.ByDate.Reverse }}{{ partial "post-row.html" . }}{{ end }}
+      </div>
+    </div>
+    <aside class="sidebar">
+      <div class="box box-pad">
+        <h2 class="box-title">{{ partial "icon.html" "tag" }} {{ i18n "topics" }}</h2>
+        <ul class="labels labels-lg">
+          {{- range site.Taxonomies.tags.ByCount }}
+          <li><a class="label" href="{{ .Page.RelPermalink }}">{{ .Page.Title | title }} <span class="count">{{ partial "num.html" .Count }}</span></a></li>
+          {{- end }}
+        </ul>
+      </div>
+      <div class="box box-pad">
+        <h2 class="box-title">{{ partial "icon.html" "archive" }} {{ i18n "archive" }}</h2>
+        <p class="muted">{{ partial "num.html" (i18n "postsCount" (dict "Count" (len $posts))) }}</p>
+        <a class="more" href="{{ "archive/" | relLangURL }}">{{ i18n "seeAll" }} {{ partial "icon.html" "arrow-right" }}</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <h2>{{ i18n "featuredProjects" }}</h2>
+      <a class="more" href="{{ "projects/" | relLangURL }}">{{ i18n "allProjects" }} {{ partial "icon.html" "arrow-right" }}</a>
+    </div>
+    <div class="repo-grid">
+      {{- range site.Data.projects.groups }}{{ range where .items "featured" true }}{{ partial "project-card.html" . }}{{ end }}{{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>{{ i18n "wikimediaHighlights" }}</h2>
+      <a class="more" href="{{ "about/wikimedia/" | relLangURL }}">{{ i18n "seeAll" }} {{ partial "icon.html" "arrow-right" }}</a>
+    </div>
+    <dl class="stats">
+      <div><dd>{{ partial "num.html" (sub now.Year $wm.since) }}+</dd><dt>{{ i18n "statYears" }}</dt></div>
+      <div><dd>{{ partial "num.html" $roles }}</dd><dt>{{ i18n "statCampaigns" }}</dt></div>
+      <div><dd>{{ partial "num.html" (len $wm.rights) }}</dd><dt>{{ i18n "statRights" }}</dt></div>
+      <div><dd>{{ partial "num.html" (len $posts) }}</dd><dt>{{ i18n "statPosts" }}</dt></div>
+    </dl>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container cta-inner">
+    <div>
+      <h2>{{ i18n "ctaTitle" }}</h2>
+      <p>{{ i18n "ctaText" }}</p>
+    </div>
+    <a class="btn btn-primary btn-lg" href="{{ "contact/" | relLangURL }}">{{ partial "icon.html" "mail" }} {{ i18n "ctaContact" }}</a>
+  </div>
+</section>
+{{ end }}

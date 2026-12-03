@@ -1,0 +1,46 @@
+{{ define "main" }}
+{{- $lang := site.Language.Lang -}}
+{{- $wm := site.Data.wikimedia -}}
+{{ partial "profile-header.html" . }}
+<div class="container profile-grid">
+  <div class="stack">
+    <section class="card">
+      <h2 class="card-title">{{ .Title }}</h2>
+      <div class="prose prose-card">{{ .Content }}</div>
+    </section>
+    <section class="card">
+      <h2 class="card-title">{{ partial "icon.html" "briefcase" }} {{ i18n "campaigns" }}</h2>
+      <ol class="experience">
+        {{- range $wm.campaigns }}
+        {{- $years := slice }}{{ range .roles }}{{ $years = $years | append .year }}{{ end }}
+        {{- $years = sort $years }}
+        <li>
+          <span class="exp-logo" aria-hidden="true">{{ substr (index .name $lang) 0 1 }}</span>
+          <div>
+            <h3>{{ index .name $lang }}</h3>
+            <p class="muted">{{ partial "num.html" (index $years 0) }}{{ if gt (len $years) 1 }} – {{ partial "num.html" (index $years (sub (len $years) 1)) }}{{ end }}</p>
+            <ul class="exp-roles">
+              {{- range sort .roles "year" "desc" }}<li><span class="exp-year">{{ partial "num.html" .year }}</span> {{ index . $lang }}</li>{{ end }}
+            </ul>
+          </div>
+        </li>
+        {{- end }}
+      </ol>
+    </section>
+  </div>
+  <aside class="stack">
+    <section class="card">
+      <h2 class="card-title">{{ partial "icon.html" "shield" }} {{ i18n "userRights" }}</h2>
+      <ul class="check-list">{{ range $wm.rights }}<li>{{ partial "icon.html" "check" }} {{ index . $lang }}</li>{{ end }}</ul>
+    </section>
+    <section class="card">
+      <h2 class="card-title">{{ partial "icon.html" "users" }} {{ i18n "affiliations" }}</h2>
+      <ul class="check-list">{{ range $wm.affiliations }}<li>{{ partial "icon.html" "check" }} {{ index . $lang }}</li>{{ end }}</ul>
+    </section>
+    <section class="card">
+      <h2 class="card-title">{{ partial "icon.html" "award" }} {{ i18n "grants" }}</h2>
+      <ul class="check-list">{{ range $wm.grants }}<li>{{ partial "icon.html" "check" }} {{ partial "num.html" (index . $lang) }}</li>{{ end }}</ul>
+    </section>
+  </aside>
+</div>
+{{ end }}

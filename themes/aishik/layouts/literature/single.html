@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{- $poem := in (slice "কবিতা" "ছড়া" "poem" "Poem" "Poetry") (.Params.form | default "") -}}
+<article class="lit{{ if $poem }} lit-poem{{ else }} lit-prose{{ end }}" data-article data-reader>
+  <header class="lit-head container">
+    {{ partial "breadcrumb.html" . }}
+    {{- with .Params.form }}<span class="lit-form">{{ . }}</span>{{ end }}
+    <h1 class="lit-title">{{ .Title }}</h1>
+    {{- with .Params.subtitle }}<p class="lit-subtitle">{{ . }}</p>{{ end }}
+    <p class="lit-byline">
+      {{ .Params.author | default site.Params.author.name }}
+      {{- if not .Date.IsZero }} · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time>{{ end }}
+      {{- with .Params.place }} · {{ . }}{{ end }}
+    </p>
+    {{- with .Params.dedication }}<p class="lit-dedication">{{ . }}</p>{{ end }}
+    <div class="reader-tools" role="group" aria-label="{{ i18n "readerTools" }}">
+      <button type="button" class="icon-btn" data-font="-1" title="{{ i18n "fontSmaller" }}" aria-label="{{ i18n "fontSmaller" }}">A−</button>
+      <button type="button" class="icon-btn" data-font="1" title="{{ i18n "fontLarger" }}" aria-label="{{ i18n "fontLarger" }}">A+</button>
+      <button type="button" class="icon-btn" data-paper title="{{ i18n "paperMode" }}" aria-label="{{ i18n "paperMode" }}">{{ partial "icon.html" "book" }}</button>
+    </div>
+  </header>
+  {{- with .Params.cover }}<figure class="lit-cover container"><img src="{{ . }}" alt="" loading="lazy"></figure>{{ end }}
+  <div class="lit-body prose container">
+    {{ .Content }}
+  </div>
+  <p class="lit-end" aria-hidden="true">❦</p>
+  <footer class="container narrow article-foot">
+    {{ partial "tags.html" . }}
+    {{ partial "share.html" . }}
+    <nav class="pager">
+      {{- with .PrevInSection }}<a class="pager-item" href="{{ .RelPermalink }}"><small>{{ partial "icon.html" "arrow-left" }} {{ i18n "prevPost" }}</small><strong>{{ .Title }}</strong></a>{{ else }}<span></span>{{ end }}
+      {{- with .NextInSection }}<a class="pager-item pager-next" href="{{ .RelPermalink }}"><small>{{ i18n "nextPost" }} {{ partial "icon.html" "arrow-right" }}</small><strong>{{ .Title }}</strong></a>{{ end }}
+    </nav>
+  </footer>
+</article>
+{{ end }}

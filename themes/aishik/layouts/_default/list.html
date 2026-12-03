@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{- $pages := where .RegularPagesRecursive "Params.hidden" "!=" true -}}
+{{ partial "page-header.html" (dict "page" . "icon" "book" "count" (partial "num.html" (i18n "postsCount" (dict "Count" (len $pages))))) }}
+<div class="container split section-tight">
+  <div>
+    {{- $pag := .Paginate $pages.ByDate.Reverse }}
+    <div class="box">{{ range $pag.Pages }}{{ partial "post-row.html" . }}{{ end }}</div>
+    {{ partial "pagination.html" $pag }}
+  </div>
+  <aside class="sidebar">
+    <div class="box box-pad">
+      <h2 class="box-title">{{ partial "icon.html" "tag" }} {{ i18n "topics" }}</h2>
+      <ul class="labels labels-lg">
+        {{- range site.Taxonomies.tags.ByCount }}
+        <li><a class="label" href="{{ .Page.RelPermalink }}">{{ .Page.Title | title }} <span class="count">{{ partial "num.html" .Count }}</span></a></li>
+        {{- end }}
+      </ul>
+    </div>
+    <a class="box box-pad box-link" href="{{ "archive/" | relLangURL }}">{{ partial "icon.html" "archive" }} {{ i18n "archive" }} {{ partial "icon.html" "arrow-right" }}</a>
+  </aside>
+</div>
+{{ end }}

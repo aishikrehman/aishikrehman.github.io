@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ partial "profile-header.html" . }}
+<div class="container section-tight">
+  {{ with .Description }}<p class="page-lead center">{{ . }}</p>{{ end }}
+  {{ .Content }}
+</div>
+<div class="lightbox" id="lightbox" hidden>
+  <button class="icon-btn lightbox-close" type="button" aria-label="{{ i18n "close" }}">{{ partial "icon.html" (dict "name" "x" "size" 22) }}</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+</div>
+{{ end }}

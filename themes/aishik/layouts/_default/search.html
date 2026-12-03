@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{ partial "page-header.html" (dict "page" . "icon" "search") }}
+<div class="container section-tight narrow-wide">
+  <form class="search-page-field" action="" role="search" onsubmit="return false">
+    {{ partial "icon.html" (dict "name" "search" "size" 20) }}
+    <input type="search" name="q" id="searchPageInput" placeholder="{{ i18n "searchPlaceholder" }}" autocomplete="off" aria-label="{{ i18n "search" }}" autofocus>
+  </form>
+  <div class="search-results search-results-page" id="searchPageResults" aria-live="polite"></div>
+</div>
+{{ end }}

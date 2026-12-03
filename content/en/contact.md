@@ -1,7 +1,7 @@
 ---
 title: Contact
 layout: contact
-_build:
+build:
  list: never
-description: Contact me at hello@aishikrehman
+description: Contact me at hello@aishik.bd
 ---

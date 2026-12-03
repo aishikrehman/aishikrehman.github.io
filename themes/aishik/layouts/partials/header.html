@@ -1,0 +1,34 @@
+{{- $cur := . -}}
+<a class="skip" href="#main">{{ i18n "skipToContent" }}</a>
+<div class="progress" id="progress" hidden></div>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }}">
+      <img class="brand-avatar" src="/uploads/Aishik_Rehman.svg" alt="" width="32" height="32">
+      <span class="brand-text"><strong>{{ site.Title }}</strong><small>{{ site.Params.subtitle }}</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="{{ i18n "menu" }}">
+      <ul>
+        {{- range site.Menus.main }}
+        {{- $active := or ($cur.IsMenuCurrent "main" .) ($cur.HasMenuCurrent "main" .) (and (ne .URL "/") (hasPrefix $cur.RelPermalink (relLangURL .URL))) }}
+        <li><a href="{{ relLangURL .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+    <div class="actions">
+      <button class="search-btn" type="button" data-search-open aria-label="{{ i18n "searchOpen" }}">
+        {{ partial "icon.html" "search" }}<span class="search-btn-text">{{ i18n "search" }}</span><kbd>/</kbd>
+      </button>
+      {{- $other := "" -}}{{- $otherName := "" -}}
+      {{- range site.Languages }}{{ if ne .Lang site.Language.Lang }}{{ $otherName = .LanguageName }}{{ $other = .Lang }}{{ end }}{{ end -}}
+      {{- $href := "" -}}
+      {{- range .Translations }}{{ if eq .Language.Lang $other }}{{ $href = .RelPermalink }}{{ end }}{{ end -}}
+      {{- if not $href }}{{ range site.Home.AllTranslations }}{{ if eq .Language.Lang $other }}{{ $href = .RelPermalink }}{{ end }}{{ end }}{{ end -}}
+      <a class="icon-btn lang-btn" href="{{ $href }}" hreflang="{{ $other }}" lang="{{ $other }}" title="{{ $otherName }}">{{ partial "icon.html" "globe" }}<span>{{ $otherName }}</span></a>
+      <button class="icon-btn" type="button" id="themeToggle" aria-label="{{ i18n "theme" }}" data-l-light="{{ i18n "themeLight" }}" data-l-dark="{{ i18n "themeDark" }}" data-l-auto="{{ i18n "themeAuto" }}">
+        <span class="t-light">{{ partial "icon.html" "sun" }}</span><span class="t-dark">{{ partial "icon.html" "moon" }}</span><span class="t-auto">{{ partial "icon.html" "monitor" }}</span>
+      </button>
+      <button class="icon-btn menu-btn" type="button" id="menuToggle" aria-controls="nav" aria-expanded="false" aria-label="{{ i18n "menu" }}">{{ partial "icon.html" "menu" }}</button>
+    </div>
+  </div>
+</header>

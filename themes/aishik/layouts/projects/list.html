@@ -1,0 +1,37 @@
+{{ define "main" }}
+{{- $lang := site.Language.Lang -}}
+{{ partial "page-header.html" (dict "page" . "icon" "briefcase") }}
+<div class="container section-tight">
+  {{- with .Pages }}
+  <section class="project-group">
+    <h2>{{ i18n "caseStudies" }}</h2>
+    <div class="showcase-grid">
+      {{- range .ByWeight }}
+      <a class="showcase" href="{{ .RelPermalink }}" data-repo="{{ .Params.repo }}">
+        <div class="showcase-top">
+          <span class="showcase-icon">{{ partial "icon.html" (dict "name" "repo" "size" 20) }}</span>
+          <span class="pill pill-{{ .Params.status | default "live" }}">{{ i18n (printf "status%s" (title (.Params.status | default "live"))) }}</span>
+        </div>
+        <h3>{{ .Title }}</h3>
+        <p>{{ .Description | default (.Summary | plainify | truncate 140) }}</p>
+        {{- with .Params.topics }}<ul class="labels">{{ range first 4 . }}<li><span class="label">{{ . }}</span></li>{{ end }}</ul>{{ end }}
+        <div class="showcase-foot">
+          {{- with .Params.language }}<span><i class="lang-dot" data-lang-color="{{ . }}"></i> {{ . }}</span>{{ end }}
+          {{- with .Params.repo }}<span>{{ partial "icon.html" "star" }} <b data-gh="stargazers_count">–</b></span>{{ end }}
+        </div>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+  <nav class="chips" aria-label="{{ i18n "projects" }}">
+    {{- range site.Data.projects.groups }}<a href="#{{ .id }}">{{ index .title $lang }} <span class="count">{{ partial "num.html" (len .items) }}</span></a>{{ end }}
+  </nav>
+  {{- range site.Data.projects.groups }}
+  <section class="project-group" id="{{ .id }}">
+    <h2>{{ index .title $lang }}</h2>
+    <div class="repo-grid">{{ range .items }}{{ partial "project-card.html" . }}{{ end }}</div>
+  </section>
+  {{- end }}
+</div>
+{{ end }}

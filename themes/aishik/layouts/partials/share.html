@@ -1,0 +1,10 @@
+<div class="share">
+  <span class="share-label">{{ i18n "share" }}</span>
+  <a class="icon-btn" href="https://www.facebook.com/sharer/sharer.php?u={{ .Permalink | urlquery }}" target="_blank" rel="noopener" aria-label="Facebook">{{ partial "icon.html" "facebook" }}</a>
+  <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ .Permalink | urlquery }}" target="_blank" rel="noopener" aria-label="LinkedIn">{{ partial "icon.html" "linkedin" }}</a>
+  <a class="icon-btn" href="https://x.com/intent/post?url={{ .Permalink | urlquery }}&text={{ .Title | urlquery }}" target="_blank" rel="noopener" aria-label="X">{{ partial "icon.html" "x-social" }}</a>
+  <button class="icon-btn" type="button" data-share data-copy="{{ .Permalink }}" data-title="{{ .Title }}" aria-label="{{ i18n "copyLink" }}" title="{{ i18n "copyLink" }}">{{ partial "icon.html" "link" }}</button>
+  {{- with .File }}
+  <a class="edit-link" href="https://github.com/{{ site.Params.github.user }}/{{ site.Params.github.repo }}/edit/{{ site.Params.github.branch }}/content/{{ site.Language.Lang }}/{{ replace .Path "\\" "/" | strings.TrimPrefix "/" }}" target="_blank" rel="noopener">{{ partial "icon.html" "pencil" }} {{ i18n "editOnGithub" }}</a>
+  {{- end }}
+</div>

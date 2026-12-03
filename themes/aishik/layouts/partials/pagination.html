@@ -1,0 +1,9 @@
+{{- if gt .TotalPages 1 }}
+<nav class="pagination" aria-label="{{ i18n "page" }}">
+  {{- with .Prev }}<a href="{{ .URL }}" aria-label="{{ i18n "prevPost" }}">{{ partial "icon.html" "arrow-left" }}</a>{{ end }}
+  {{- range .Pagers }}
+  <a href="{{ .URL }}"{{ if eq .PageNumber $.PageNumber }} aria-current="page"{{ end }}>{{ partial "num.html" .PageNumber }}</a>
+  {{- end }}
+  {{- with .Next }}<a href="{{ .URL }}" aria-label="{{ i18n "nextPost" }}">{{ partial "icon.html" "arrow-right" }}</a>{{ end }}
+</nav>
+{{- end }}

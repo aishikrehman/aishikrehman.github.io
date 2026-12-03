@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{ partial "page-header.html" (dict "page" . "icon" "tag") }}
+<div class="container section-tight">
+  <div class="tag-grid">
+    {{- range .Data.Terms.ByCount }}
+    <a class="tag-card" href="{{ .Page.RelPermalink }}">
+      <span class="tag-name">{{ partial "icon.html" "tag" }} {{ .Page.Title | title }}</span>
+      <span class="tag-count">{{ partial "num.html" (i18n "postsCount" (dict "Count" .Count)) }}</span>
+    </a>
+    {{- end }}
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{- $pages := .Pages.ByDate.Reverse -}}
+{{- $forms := slice }}{{ range $pages }}{{ with .Params.form }}{{ $forms = $forms | append . }}{{ end }}{{ end }}{{ $forms = uniq $forms -}}
+<header class="lit-hero">
+  <div class="container narrow-wide">
+    {{ partial "breadcrumb.html" . }}
+    <p class="lit-ornament" aria-hidden="true">❦</p>
+    <h1 class="lit-hero-title">{{ .Title }}</h1>
+    {{ with .Description }}<p class="lit-hero-lead">{{ . }}</p>{{ end }}
+    {{- if gt (len $forms) 1 }}
+    <div class="chips chips-center" role="group" data-filter-group>
+      <button type="button" class="chip active" data-filter="*">{{ i18n "all" }} <span class="count">{{ partial "num.html" (len $pages) }}</span></button>
+      {{- range $forms }}<button type="button" class="chip" data-filter="{{ . }}">{{ . }}</button>{{ end }}
+    </div>
+    {{- end }}
+  </div>
+</header>
+<div class="container section-tight">
+  {{- if $pages }}
+  <div class="lit-grid">
+    {{- range $pages }}
+    <a class="lit-card" href="{{ .RelPermalink }}" data-item="{{ .Params.form }}">
+      {{- with .Params.form }}<span class="lit-form">{{ . }}</span>{{ end }}
+      <h2>{{ .Title }}</h2>
+      <p class="lit-excerpt">{{ .Summary | plainify | htmlUnescape | truncate 140 }}</p>
+      <span class="lit-meta">{{ with .Params.author }}{{ . }} · {{ end }}{{ if not .Date.IsZero }}{{ partial "date.html" .Date }}{{ end }}</span>
+    </a>
+    {{- end }}
+  </div>
+  {{- else }}
+  <p class="search-empty">{{ i18n "comingSoon" }}</p>
+  {{- end }}
+</div>
+{{ end }}

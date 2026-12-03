@@ -1,14 +1,14 @@
-baseURL: "https://aishikrehman.com/"
-DefaultContentLanguage: "bn"
-defaultContentLanguageInSubdir: "false"
-enableMissingTranslationPlaceholders: "false"
+baseURL: "https://aishik.bd/"
+defaultContentLanguage: "bn"
+defaultContentLanguageInSubdir: false
+enableMissingTranslationPlaceholders: false
 timeZone: "Asia/Dhaka"
-theme: "tasmin"
-# enableGitInfo: true
-# googleAnalytics: "G-3NFDT41J8E"
+theme: "aishik"
+enableRobotsTXT: true
+summaryLength: 40
 
 pagination:
-  pagerSize: 5
+  pagerSize: 8
 
 languages:
   bn:
@@ -23,9 +23,9 @@ languages:
       subtitle: অভিধানকার | বিসিএসই
       author:
         name: ঐশিক রেহমান
-        jobtitle: উইকিমিডিয়ান ও অভিধানকার (বিসিএসই)
+        jobtitle: উইকিমিডিয়ান ও অভিধানকার (বিসিএসই)
       description: একজন বাংলা কম্পিউটেশনাল ভাষাবিদ এবং কম্পিউটার সায়েন্স এবং ইঞ্জিনিয়ারিং এর পটভূমি সহ বিকাশকারী।
-      cse: 458e08bf4d1094c8e
+      intro: ভাষা, প্রযুক্তি আর মুক্ত জ্ঞান নিয়ে কাজ করি। বাংলা অভিধান ও পরিভাষা তৈরি করি, উইকিমিডিয়া প্রকল্পে অবদান রাখি, আর মাঝে মাঝে লিখি।
   en:
     disabled: false
     contentDir: content/en/
@@ -35,49 +35,48 @@ languages:
     title: Aishik Rehman
     weight: 2
     params:
-      subtitle: Lexicolgist and BCSE
+      subtitle: Lexicologist and BCSE
       author:
         name: Aishik Rehman
-        jobtitle: Wikimedian and Lexicolgist (BCSE)
+        jobtitle: Wikimedian and Lexicologist (BCSE)
       description: a Bengali computational linguist and developer with a background in computer science and engineering.
-      cse: 02da3ac110b6e40d1
+      intro: I work at the meeting point of language, technology and open knowledge — building Bengali dictionaries and terminology, contributing to Wikimedia projects, and writing now and then.
 
-Params:
-  defaultColorMode: "light" #Changing this require some changes to colormode.js script, Otherwise it won't work
-  activateColorModeToogler: true #To activate color mode dark/light toogler
-  activatejQuery: false #In case we need jQuery
-  activateGlobalMenu: true #If we want to use Global Menu in case
-  useBootstrapMod: true #Mod of Bootsrap 5.3.3, If we don't want to use the mod, we need to set the BootstrapCDNVersion
-  useBootstrapIcons: true #To use Botstrap Icons. Recommended is "true"
-  userBootstrapBundleJS: true #Bootstarp Bundle Js
-  BootstrapCDNVersion: "5.3.3" #Doesnt work if useBootstrapMod is "true", To apply this, we must set useBootstrapMod to false
-  defaultLang: bn #Set it the value of same as DefaultContentLanguage, use to check
+params:
+  defaultLang: bn
   google_site_verification: "0J8IfuFx-q_dRuc9I1q0tcVBKAMOTAN3gr27m5OwKzQ"
-  fb_app_id: "" #Facebook Application ID
+  fb_app_id: ""
+  twitter: RehmanAishik
   meta:
     name: Aishik Rehman
     alternateName: "Oishik Rehman"
   author:
     name: Aishik Rehman
-    jobtitle: Wikimedian and Lexicolgist and CSEr.
-    url: "https://aishikrehman.com/about/"
-    email: hello@aishikrehman.com
+    url: "https://aishik.bd/about/"
+    email: hello@aishik.bd
     locality: Mymensingh, Bangladesh
     social:
       facebook: "https://facebook.com/aishikrehman"
       linkedin: "https://linkedin.com/in/aishikrehman"
-      # youtube: "https://youtube.com/@aishikrehman"
       github: "https://github.com/aishikrehman"
-      wikipedia: "https://bn.wikipedia.com/wiki/User:Aishik Rehman"
-      #twitter: RehmanAishik
-    phone: "+880 1601660666"
-    picture: /assets/images/Aishik Rehman_Mymensingh_2019.jpg
+      wikipedia: "https://bn.wikipedia.org/wiki/User:Aishik_Rehman"
+    picture: /uploads/Aishik_Rehman.svg
+  seo:
+    alternateNames: ["ঐশিক রেহমান", "ঐশিক", "Aishik Rehman", "Oishik Rehman", "Aishik"]
+    knowsAbout: ["Bengali lexicography", "Computational linguistics", "Bengali language", "Wikimedia", "Wikipedia", "Wiktionary", "Wikidata", "Open knowledge", "Terminology", "Bangla poetry"]
+    sameAs:
+      - "https://x.com/RehmanAishik"
+      - "https://meta.wikimedia.org/wiki/User:Aishik_Rehman"
+      - "https://en.wikipedia.org/wiki/User:Aishik_Rehman"
   github:
     user: aishikrehman
     repo: aishikrehman.github.io
     branch: main
   og:
-    image: /assets/images/Aishik Rehman-og-image.png
+    image: /uploads/Aishik Rehman-og-image.png
+  contactForm:
+    endpoint: "https://api.web3forms.com/submit"
+    accessKey: "7415cca4-262c-4f30-9a5f-1b4b0583b5ae"
 
 taxonomies:
   tag: tags
@@ -91,5 +90,20 @@ markup:
     endLevel: 3
     ordered: false
     startLevel: 2
+
+outputFormats:
+  SearchIndex:
+    mediaType: application/json
+    baseName: search-index
+    isPlainText: true
+    notAlternative: true
+
 outputs:
-  home: ["HTML", "RSS", "JSON"]
+  home: ["HTML", "RSS", "SearchIndex"]
+
+sitemap:
+  changeFreq: weekly
+  priority: 0.5
+  filename: sitemap.xml
+
+enableGitInfo: true

@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="notfound container">
+  <p class="notfound-code">404</p>
+  <h1>{{ i18n "notFound" }}</h1>
+  <p class="muted">{{ i18n "notFoundText" }}</p>
+  <div class="hero-cta center">
+    <a class="btn btn-primary" href="{{ site.Home.RelPermalink }}">{{ i18n "backHome" }}</a>
+    <button class="btn" type="button" data-search-open>{{ partial "icon.html" "search" }} {{ i18n "search" }}</button>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,11 @@
+<div class="search-modal" id="searchModal" hidden role="dialog" aria-modal="true" aria-label="{{ i18n "search" }}">
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel">
+    <div class="search-field">
+      {{ partial "icon.html" (dict "name" "search" "size" 18) }}
+      <input type="search" id="searchModalInput" placeholder="{{ i18n "searchPlaceholder" }}" autocomplete="off" spellcheck="false" aria-label="{{ i18n "search" }}">
+      <kbd data-search-close>Esc</kbd>
+    </div>
+    <div class="search-results" id="searchModalResults" aria-live="polite"><p class="search-empty">{{ i18n "searchHint" }}</p></div>
+  </div>
+</div>

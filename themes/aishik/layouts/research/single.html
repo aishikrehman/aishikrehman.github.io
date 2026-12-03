@@ -1,0 +1,74 @@
+{{ define "main" }}
+{{- $p := .Params -}}
+{{- $toc := gt (len (findRE "<h[23]" .Content)) 1 -}}
+{{- /* Build citation strings */ -}}
+{{- $names := slice }}{{ range ($p.authors | default (slice site.Params.author.name)) }}{{ if reflect.IsMap . }}{{ $names = $names | append .name }}{{ else }}{{ $names = $names | append . }}{{ end }}{{ end -}}
+{{- $year := $p.year | default (.Date.Format "2006") -}}
+{{- $key := printf "%s%v%s" (index (split (index $names 0) " ") (sub (len (split (index $names 0) " ")) 1) | lower | anchorize) $year (index (split (.Title | anchorize) "-") 0) -}}
+{{- $btype := cond (eq $p.pubtype "journal") "article" (cond (eq $p.pubtype "thesis") "phdthesis" (cond (eq $p.pubtype "conference") "inproceedings" "misc")) -}}
+{{- $bib := $p.bibtex | default (printf "@%s{%s,\n  title   = {%s},\n  author  = {%s},\n  year    = {%v}%s%s%s\n}" $btype $key .Title (delimit $names " and ") $year (cond (ne ($p.venue | default "") "") (printf ",\n  %s = {%s}" (cond (eq $btype "article") "journal" "booktitle") $p.venue) "") (cond (ne ($p.doi | default "") "") (printf ",\n  doi     = {%s}" $p.doi) "") (printf ",\n  url     = {%s}" .Permalink)) -}}
+{{- $apa := printf "%s (%v). %s.%s%s" (delimit $names ", " " & ") $year .Title (cond (ne ($p.venue | default "") "") (printf " %s." $p.venue) "") (cond (ne ($p.doi | default "") "") (printf " https://doi.org/%s" $p.doi) (printf " %s" .Permalink)) -}}
+
+<article class="paper{{ if $toc }} has-toc{{ end }}" data-article>
+  <header class="paper-head">
+    <div class="container narrow-wide">
+      {{ partial "breadcrumb.html" . }}
+      <div class="pub-badges">
+        {{- with $p.pubtype }}<span class="pill">{{ i18n (printf "type_%s" .) | default . }}</span>{{ end }}
+        {{- with $p.status }}<span class="pill pill-{{ cond (eq . "published") "live" "wip" }}">{{ i18n (printf "status_%s" .) | default . }}</span>{{ end }}
+        {{- with $p.venue }}<span class="pub-venue">{{ . }}{{ with $year }} · {{ partial "num.html" . }}{{ end }}</span>{{ end }}
+      </div>
+      <h1 class="paper-title">{{ .Title }}</h1>
+      <p class="paper-authors">{{ partial "paper-authors.html" . }}</p>
+      {{- with $p.affiliation }}<p class="paper-affil">{{ . }}</p>{{ end }}
+      <div class="paper-actions">
+        {{ partial "paper-links.html" . }}
+        <button type="button" class="btn btn-sm" data-cite-open>{{ partial "icon.html" "quote" }} {{ i18n "cite" }}</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container article-grid">
+    {{- if $toc }}
+    <aside class="toc" aria-label="{{ i18n "toc" }}">
+      <details open><summary>{{ partial "icon.html" "list" }} {{ i18n "toc" }}</summary>{{ .TableOfContents }}</details>
+    </aside>
+    {{- end }}
+    <div class="paper-main">
+      {{- with $p.abstract }}
+      <section class="abstract">
+        <h2>{{ i18n "abstract" }}</h2>
+        <div>{{ . | markdownify }}</div>
+        {{- with $p.keywords }}<p class="keywords"><strong>{{ i18n "keywords" }}:</strong> {{ delimit . " · " }}</p>{{ end }}
+      </section>
+      {{- end }}
+      <div class="prose paper-body">{{ .Content }}</div>
+    </div>
+  </div>
+
+  <footer class="container narrow-wide article-foot">
+    {{ partial "share.html" . }}
+  </footer>
+</article>
+
+<div class="search-modal" id="citeModal" hidden role="dialog" aria-modal="true" aria-label="{{ i18n "cite" }}">
+  <div class="search-backdrop" data-cite-close></div>
+  <div class="search-panel cite-panel">
+    <div class="cite-head"><strong>{{ i18n "cite" }}</strong><button type="button" class="icon-btn" data-cite-close aria-label="{{ i18n "close" }}">{{ partial "icon.html" "x" }}</button></div>
+    <div class="cite-body">
+      <h3>APA</h3>
+      <div class="cite-box"><p>{{ $apa }}</p><button type="button" class="icon-btn" data-copy="{{ $apa }}" title="{{ i18n "copyLink" }}">{{ partial "icon.html" "copy" }}</button></div>
+      <h3>BibTeX</h3>
+      <div class="cite-box"><pre>{{ $bib }}</pre><button type="button" class="icon-btn" data-copy="{{ $bib }}" title="{{ i18n "copyLink" }}">{{ partial "icon.html" "copy" }}</button></div>
+    </div>
+  </div>
+</div>
+
+{{- if $p.math }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.querySelector('.paper'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}]})"></script>
+{{- end }}
+{{- $ld := slice }}{{ range $names }}{{ $ld = $ld | append (dict "@type" "Person" "name" .) }}{{ end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "ScholarlyArticle" "headline" .Title "author" $ld "datePublished" (string $year) "abstract" ($p.abstract | default "" | plainify) "keywords" (delimit ($p.keywords | default slice) ", ") "url" .Permalink "isPartOf" ($p.venue | default "") "sameAs" (cond (ne ($p.doi | default "") "") (printf "https://doi.org/%s" $p.doi) .Permalink) | jsonify | safeJS }}</script>
+{{ end }}

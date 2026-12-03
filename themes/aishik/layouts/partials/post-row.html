@@ -1,0 +1,9 @@
+<article class="row-item">
+  <h3 class="row-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <p class="row-summary">{{ .Summary | plainify | htmlUnescape | truncate 180 }}</p>
+  <div class="row-meta">
+    {{- if not .Date.IsZero }}<span>{{ partial "icon.html" "calendar" }} <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time></span>{{ end }}
+    <span>{{ partial "icon.html" "clock" }} {{ partial "reading-time.html" . }}</span>
+    {{ partial "tags.html" . }}
+  </div>
+</article>

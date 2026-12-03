@@ -1,0 +1,29 @@
+{{ define "main" }}
+{{- $pages := .Pages -}}
+{{ partial "page-header.html" (dict "page" . "icon" "file" "count" (partial "num.html" (i18n "papersCount" (dict "Count" (len $pages))))) }}
+<div class="container section-tight narrow-wide">
+  {{- if $pages }}
+  {{- range $pages.GroupByParam "year" "desc" }}
+  <section class="pub-year">
+    <h2>{{ partial "num.html" .Key }}</h2>
+    <ol class="pub-list">
+      {{- range .Pages }}
+      <li class="pub">
+        <div class="pub-badges">
+          {{- with .Params.pubtype }}<span class="pill">{{ i18n (printf "type_%s" .) | default . }}</span>{{ end }}
+          {{- with .Params.status }}<span class="pill pill-{{ cond (eq . "published") "live" "wip" }}">{{ i18n (printf "status_%s" .) | default . }}</span>{{ end }}
+        </div>
+        <h3 class="pub-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p class="pub-authors">{{ partial "paper-authors.html" . }}</p>
+        {{- with .Params.venue }}<p class="pub-venue">{{ . }}</p>{{ end }}
+        {{ partial "paper-links.html" . }}
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+  {{- else }}
+  <p class="search-empty">{{ i18n "comingSoon" }}</p>
+  {{- end }}
+</div>
+{{ end }}

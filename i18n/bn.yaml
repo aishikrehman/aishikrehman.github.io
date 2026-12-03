@@ -1,34 +1,124 @@
-home: "নীড়"
-mintues: "মিনিট"
-timetoread: "পড়তে সময় লাগবে"
-pubon: প্রকাশের তারিখ
-recentPosts: সাম্প্রতিক পোস্ট
-allposts: সমস্ত পোস্ট
-nextpost: পরবর্তী পোস্ট
-prevpost: পূর্ববর্তী পোস্ট
-readmore: আরও পড়ুন
-copyright: এই সাইটের সমস্ত চিত্র ও ভিডিও কন্টেন্ট CC-BY-SA 4.0 লাইসেন্সের আওতায় প্রকাশিত যদি না সংশ্লিষ্ট কনটেন্টে পৃথক লাইসেন্সের উল্লেখ থাকে। তবে এই সাইটের সমস্ত পাঠ্য কনটেন্ট মেধাসত্ত্বের অন্তর্ভুক্ত বলে গন্য হবে।
-allrights: ©২০২৩, সর্বসত্ব সংরক্ষিত
-aishik : ঐশিক রেহমান
-shortbio: সংক্ষিপ্ত পরিচিতি
-termMenu: মেনু
+home: "নীড়"
+minutes: "মিনিট"
+readTime: "{{ .Count }} মিনিটে পড়া"
+words: "শব্দ"
+publishedOn: প্রকাশ
+updatedOn: হালনাগাদ
+recentPosts: সাম্প্রতিক লেখা
+allPosts: সব লেখা
+nextPost: পরের লেখা
+prevPost: আগের লেখা
+readMore: আরও পড়ুন
+copyright: এই সাইটের সমস্ত চিত্র ও ভিডিও কন্টেন্ট CC-BY-SA 4.0 লাইসেন্সের আওতায় প্রকাশিত যদি না সংশ্লিষ্ট কনটেন্টে পৃথক লাইসেন্সের উল্লেখ থাকে। তবে এই সাইটের সমস্ত পাঠ্য কনটেন্ট মেধাসত্ত্বের অন্তর্ভুক্ত বলে গণ্য হবে।
+allRights: "© {{ .Year }} ঐশিক রেহমান। সর্বস্বত্ব সংরক্ষিত।"
+shortBio: সংক্ষিপ্ত পরিচিতি
 contact: যোগাযোগ
+contactLead: প্রশ্ন, প্রস্তাব বা কেবল হ্যালো — নিচের ফর্মে লিখুন, যত দ্রুত সম্ভব উত্তর দেব।
 name: নাম
 email: ইমেইল
 message: বার্তা
-sentMessage: বার্তা পাঠান
-orsentMessage: অথবা, <a href="mailto:{{ .Site.Params.author.email }}">সরাসরি ইমেইল করুন</a>।
-search: অনুসন্ধান করার জন্য পছন্দসই শব্দটি লিখুন
-date: তারিখ
-relevance: প্রাসঙ্গিকতা
-alter:  "See in {{ .alter }}"
-tagDescription: "{{.Title}} ট্যাগের অধিভুক্ত সকল পোস্টসমূহ "
-findme: "আমাকে {{ .Link }} লিংকে পাবেন"
-toogleTheme: থিম
+sendMessage: বার্তা পাঠান
+orEmail: "অথবা সরাসরি ইমেইল করুন"
+search: অনুসন্ধান
+searchPlaceholder: লেখা, ট্যাগ বা শব্দ খুঁজুন…
+searchHint: খুঁজতে লিখুন
+searchNoResults: "“{{ .Query }}” এর জন্য কিছু পাওয়া যায়নি।"
+searchResults: "{{ .Count }}টি ফলাফল"
+searchOpen: অনুসন্ধান খুলুন
+tags: ট্যাগ
+allTags: সব ট্যাগ
+tagDescription: "“{{ .Title }}” ট্যাগের সমস্ত লেখা"
+postsCount: "{{ .Count }}টি লেখা"
+theme: থিম
 themeLight: আলো
 themeDark: আঁধার
-themeAuto: স্বয়ংক্রিয়
-sharethispost: শেয়ার
-recentPosts: সাম্প্রতিক পোস্টসমূহ
-relatedPosts: একই রকম অন্যান্য
-allTags: ট্যাগস
+themeAuto: স্বয়ংক্রিয়
+share: শেয়ার
+copyLink: লিংক কপি
+copied: কপি হয়েছে
+relatedPosts: একই রকম লেখা
+toc: এই লেখায়
+editOnGithub: GitHub-এ সম্পাদনা
+viewSource: উৎস দেখুন
+projects: প্রকল্প
+allProjects: সব প্রকল্প
+featuredProjects: নির্বাচিত প্রকল্প
+statusLive: চালু
+statusWip: কাজ চলছে
+statusPlanned: পরিকল্পিত
+visit: দেখুন
+source: উৎস
+heroBadge: উইকিমিডিয়ান · অভিধানকার · বিসিএসই
+ctaRead: লেখা পড়ুন
+ctaProjects: প্রকল্প দেখুন
+ctaContact: যোগাযোগ করুন
+ctaTitle: একসাথে কাজ করতে চান?
+ctaText: ভাষা প্রযুক্তি, অভিধান, উইকিমিডিয়া আয়োজন বা প্রশিক্ষণ — যেকোনো বিষয়ে কথা বলতে পারেন।
+statYears: বছর উইকিমিডিয়ায়
+statCampaigns: প্রচারণায় দায়িত্ব
+statRights: প্রশাসনিক অধিকার
+statPosts: প্রকাশিত লেখা
+wikimedia: উইকিমিডিয়া
+wikimediaHighlights: উইকিমিডিয়া কার্যক্রম
+userRights: ব্যবহারকারী অধিকার
+affiliations: অ্যাফিলিয়েট ও সংস্থা
+campaigns: প্রচারণা ও ভূমিকা
+grants: ব্যবস্থাপিত অনুদান
+seeAll: সব দেখুন
+since: "{{ .Year }} থেকে"
+about: পরিচিতি
+location: ময়মনসিংহ, বাংলাদেশ
+archive: আর্কাইভ
+undated: তারিখবিহীন
+notFound: পাতাটি খুঁজে পাওয়া যায়নি
+notFoundText: আপনি যে পাতাটি খুঁজছেন তা সরানো হয়েছে, নাম বদলেছে অথবা কখনও ছিলই না।
+backHome: নীড়ে ফিরে যান
+menu: মেনু
+close: বন্ধ
+skipToContent: মূল লেখায় যান
+language: ভাষা
+topics: বিষয়
+rss: আরএসএস
+builtWith: Hugo দিয়ে তৈরি
+footerAbout: ভাষা, প্রযুক্তি আর মুক্ত জ্ঞান নিয়ে ঐশিক রেহমানের ব্যক্তিগত সাইট।
+explore: ঘুরে দেখুন
+elsewhere: অন্যত্র
+page: পাতা
+all: সব
+comingSoon: শীঘ্রই আসছে।
+readerTools: পাঠ সরঞ্জাম
+fontSmaller: লেখা ছোট
+fontLarger: লেখা বড়
+paperMode: কাগজের রং
+literature: সাহিত্য
+research: গবেষণা
+papersCount: "{{ .Count }}টি গবেষণাপত্র"
+abstract: সারসংক্ষেপ
+keywords: মূলশব্দ
+cite: উদ্ধৃত করুন
+publisher: প্রকাশক
+code: কোড
+slides: স্লাইড
+dataset: ডেটাসেট
+type_journal: জার্নাল
+type_conference: সম্মেলন
+type_thesis: থিসিস
+type_preprint: প্রিপ্রিন্ট
+type_report: প্রতিবেদন
+type_book: বই
+type_chapter: অধ্যায়
+status_published: প্রকাশিত
+status_review: পর্যালোচনাধীন
+status_preprint: প্রিপ্রিন্ট
+status_draft: খসড়া
+caseStudies: বিস্তারিত প্রকল্প
+commits: কমিট
+updated: হালনাগাদ
+techStack: প্রযুক্তি
+languages: ভাষা
+backToTop: উপরে যান
+exploreTitle: যা যা পাবেন
+exploreWriting: প্রবন্ধ, ভাবনা আর ভাষা নিয়ে লেখা
+exploreLiterature: কবিতা, গল্প আর সৃজনশীল লেখা
+exploreResearch: গবেষণাপত্র, প্রবন্ধ ও প্রকাশনা
+exploreProjects: অভিধান, টুল আর ওপেন সোর্স কাজ

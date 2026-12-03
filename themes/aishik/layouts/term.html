@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{- $title := .Title | title -}}
+<header class="page-hero">
+  <div class="container">
+    {{ partial "breadcrumb.html" . }}
+    <h1 class="page-title"><span class="page-icon">{{ partial "icon.html" (dict "name" "tag" "size" 22) }}</span>{{ $title }}</h1>
+    <p class="page-lead">{{ i18n "tagDescription" (dict "Title" $title) }}</p>
+  </div>
+</header>
+<div class="container section-tight narrow-wide">
+  {{- $pag := .Paginate .Pages.ByDate.Reverse }}
+  <div class="box">{{ range $pag.Pages }}{{ partial "post-row.html" . }}{{ end }}</div>
+  {{ partial "pagination.html" $pag }}
+</div>
+{{ end }}

@@ -1,0 +1,8 @@
+{{- /* Authors: list of strings or {name, url}. The site owner is highlighted. */ -}}
+{{- $me := slice "ঐশিক রেহমান" "Aishik Rehman" -}}
+{{- $authors := .Params.authors | default (slice site.Params.author.name) -}}
+{{- range $i, $a := $authors -}}
+  {{- $name := $a }}{{ $url := "" }}{{ if reflect.IsMap $a }}{{ $name = $a.name }}{{ $url = $a.url | default "" }}{{ end -}}
+  {{- if $i }}, {{ end -}}
+  <span class="author{{ if in $me $name }} author-me{{ end }}">{{ if $url }}<a href="{{ $url }}" target="_blank" rel="noopener">{{ $name }}</a>{{ else }}{{ $name }}{{ end }}</span>
+{{- end -}}

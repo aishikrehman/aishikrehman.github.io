@@ -1,0 +1,8 @@
+{{- /* ASCII digits -> Bangla digits on Bangla pages */ -}}
+{{- $s := string . -}}
+{{- if eq site.Language.Lang "bn" -}}
+  {{- range $i, $d := slice "০" "১" "২" "৩" "৪" "৫" "৬" "৭" "৮" "৯" -}}
+    {{- $s = replace $s (string $i) $d -}}
+  {{- end -}}
+{{- end -}}
+{{- return $s -}}

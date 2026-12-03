@@ -1,0 +1,29 @@
+{{ define "main" }}
+{{- $lang := site.Language.Lang -}}
+{{- $wm := site.Data.wikimedia -}}
+{{ partial "profile-header.html" . }}
+<div class="container profile-grid">
+  <div class="stack">
+    <section class="card">
+      <h2 class="card-title">{{ i18n "about" }}</h2>
+      <div class="prose prose-card">{{ .Content }}</div>
+    </section>
+  </div>
+  <aside class="stack">
+    <section class="card">
+      <h2 class="card-title">{{ i18n "shortBio" }}</h2>
+      <p>{{ site.Params.description }}</p>
+      {{ partial "social.html" . }}
+    </section>
+    <section class="card">
+      <h2 class="card-title">{{ partial "icon.html" "shield" }} {{ i18n "userRights" }}</h2>
+      <ul class="check-list">{{ range $wm.rights }}<li>{{ partial "icon.html" "check" }} {{ index . $lang }}</li>{{ end }}</ul>
+    </section>
+    <section class="card">
+      <h2 class="card-title">{{ partial "icon.html" "users" }} {{ i18n "affiliations" }}</h2>
+      <ul class="check-list">{{ range $wm.affiliations }}<li>{{ partial "icon.html" "check" }} {{ index . $lang }}</li>{{ end }}</ul>
+      <a class="more" href="{{ "about/wikimedia/" | relLangURL }}">{{ i18n "seeAll" }} {{ partial "icon.html" "arrow-right" }}</a>
+    </section>
+  </aside>
+</div>
+{{ end }}

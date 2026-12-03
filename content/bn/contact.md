@@ -1,7 +1,7 @@
 ---
 title: যোগাযোগ
 layout: contact
-_build:
+build:
  list: never
-description: যোগাযোগ করুন hello@aishikrehman ঠিকানায়
+description: যোগাযোগ করুন hello@aishik.bd ঠিকানায়
 ---

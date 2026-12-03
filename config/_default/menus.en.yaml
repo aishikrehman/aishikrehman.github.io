@@ -1,27 +1,62 @@
 main:
-  - name: Home
-    url: /
+  - name: Writing
+    identifier: posts
+    url: /posts/
     weight: 1
-  - name: Intro
+  - name: Literature
+    identifier: literature
+    url: /literature/
+    weight: 2
+  - name: Research
+    identifier: research
+    url: /research/
+    weight: 3
+  - name: Projects
+    identifier: projects
+    url: /projects/
+    weight: 4
+  - name: About
+    identifier: about
     url: /about/
-    parent: MEE
-  - name: Paper's
-    url: #
-    parent: MEE
+    weight: 5
+  - name: Contact
+    identifier: contact
+    url: /contact/
+    weight: 6
+
+about:
+  - name: About
+    url: /about/
+    weight: 1
   - name: Wikimedia
     url: /about/wikimedia/
-    parent: MEE
+    weight: 2
   - name: Resume
     url: /about/resume/
-    parent: MEE
+    weight: 3
   - name: Gallery
     url: /about/gallery/
-    parent: MEE
-  - name: Posts/Blogs
+    weight: 4
+
+footer:
+  - name: Literature
+    url: /literature/
+    weight: 2
+  - name: Research
+    url: /research/
+    weight: 2
+  - name: All writing
     url: /posts/
-    weight: 3
-  # - name: যোগাযোগ
-  #   url: /contact/
-  #   weight: 4
+    weight: 1
+  - name: Archive
+    url: /archive/
+    weight: 2
   - name: Tags
     url: /tags/
+    weight: 3
+  - name: Projects
+    url: /projects/
+    weight: 4
+  - name: Contact
+    url: /contact/
+    weight: 5

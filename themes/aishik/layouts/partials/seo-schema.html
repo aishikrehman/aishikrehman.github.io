@@ -1,0 +1,77 @@
+{{- /* One JSON-LD @graph per page: Person + WebSite everywhere, plus a page node and breadcrumbs. */ -}}
+{{- $a := site.Params.author -}}
+{{- $seo := site.Params.seo -}}
+{{- $home := site.Home.Permalink -}}
+{{- $root := (index site.Sites 0).Home.Permalink -}}
+{{- $personID := printf "%s#person" $root -}}
+{{- $siteID := printf "%s#website" $home -}}
+{{- $desc := .Scratch.Get "seoDesc" | default site.Params.description -}}
+{{- $img := .Scratch.Get "seoImg" -}}
+{{- $sameAs := slice -}}
+{{- range $k, $v := $a.social }}{{ $sameAs = $sameAs | append $v }}{{ end -}}
+{{- range $seo.sameAs }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+{{- $person := dict
+    "@type" "Person"
+    "@id" $personID
+    "name" $a.name
+    "alternateName" $seo.alternateNames
+    "jobTitle" $a.jobtitle
+    "description" site.Params.description
+    "url" $home
+    "image" (absURL $a.picture)
+    "email" (printf "mailto:%s" $a.email)
+    "address" (dict "@type" "PostalAddress" "addressLocality" "Mymensingh" "addressCountry" "BD")
+    "nationality" (dict "@type" "Country" "name" "Bangladesh")
+    "knowsLanguage" (slice "bn" "en")
+    "knowsAbout" $seo.knowsAbout
+    "sameAs" $sameAs -}}
+{{- $website := dict
+    "@type" "WebSite"
+    "@id" $siteID
+    "url" $home
+    "name" site.Title
+    "alternateName" $seo.alternateNames
+    "description" site.Params.description
+    "inLanguage" site.Language.LanguageCode
+    "publisher" (dict "@id" $personID)
+    "potentialAction" (dict "@type" "SearchAction" "target" (dict "@type" "EntryPoint" "urlTemplate" (printf "%ssearch/?q={search_term_string}" $home)) "query-input" "required name=search_term_string") -}}
+{{- $graph := slice $person $website -}}
+
+{{- $byline := dict "@id" $personID -}}
+{{- $base := dict "url" .Permalink "mainEntityOfPage" .Permalink "inLanguage" .Language.LanguageCode "isPartOf" (dict "@id" $siteID) -}}
+{{- $dates := dict -}}
+{{- if not .Date.IsZero }}{{ $dates = dict "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") }}{{ end -}}
+
+{{- if .IsPage -}}
+  {{- $tags := delimit (.Params.tags | default slice) ", " -}}
+  {{- if eq .Section "posts" -}}
+    {{- $graph = $graph | append (merge $base $dates (dict "@type" "BlogPosting" "headline" .Title "description" $desc "image" $img "author" $byline "publisher" $byline "wordCount" .WordCount "keywords" $tags "articleSection" (index (.Params.tags | default (slice "")) 0))) -}}
+  {{- else if eq .Section "literature" -}}
+    {{- $form := .Params.form | default "" -}}
+    {{- $type := cond (in (slice "কবিতা" "ছড়া" "poem" "Poem" "poetry") $form) "Poem" "ShortStory" -}}
+    {{- $graph = $graph | append (merge $base $dates (dict "@type" (slice "CreativeWork" $type) "name" .Title "headline" .Title "genre" $form "description" $desc "image" $img "author" $byline "keywords" $tags "text" (.Plain | truncate 500))) -}}
+  {{- else if eq .Section "projects" -}}
+    {{- $p := .Params -}}
+    {{- $graph = $graph | append (merge $base (dict "@type" "SoftwareSourceCode" "name" .Title "description" $desc "author" $byline "codeRepository" (printf "https://github.com/%s" ($p.repo | default "")) "programmingLanguage" ($p.language | default "") "keywords" (delimit ($p.topics | default slice) ", "))) -}}
+  {{- else if eq .Section "about" -}}
+    {{- $graph = $graph | append (merge $base (dict "@type" "ProfilePage" "name" .Title "mainEntity" (dict "@id" $personID) "about" (dict "@id" $personID))) -}}
+  {{- else if ne .Section "research" -}}
+    {{- $graph = $graph | append (merge $base (dict "@type" "WebPage" "name" .Title "description" $desc "author" $byline)) -}}
+  {{- end -}}
+{{- else if .IsHome -}}
+  {{- $graph = $graph | append (merge $base (dict "@type" "ProfilePage" "name" site.Title "description" $desc "mainEntity" (dict "@id" $personID))) -}}
+{{- else if eq .Section "about" -}}
+  {{- $graph = $graph | append (merge $base (dict "@type" "ProfilePage" "name" .Title "mainEntity" (dict "@id" $personID) "about" (dict "@id" $personID))) -}}
+{{- else -}}
+  {{- $items := slice -}}
+  {{- range .Pages | first 20 }}{{ $items = $items | append (dict "@type" "ListItem" "position" (add (len $items) 1) "url" .Permalink "name" .Title) }}{{ end -}}
+  {{- $graph = $graph | append (merge $base (dict "@type" "CollectionPage" "name" .Title "description" $desc "mainEntity" (dict "@type" "ItemList" "itemListElement" $items))) -}}
+{{- end -}}
+
+{{- if not .IsHome -}}
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" site.Title "item" $home) -}}
+  {{- range .Ancestors.Reverse }}{{ if not .IsHome }}{{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" .Title "item" .Permalink) }}{{ end }}{{ end -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" .Title "item" .Permalink) -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $crumbs) -}}
+{{- end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

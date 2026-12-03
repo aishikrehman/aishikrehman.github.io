@@ -1,0 +1,10 @@
+{{- $p := .Params -}}
+<div class="paper-links">
+  {{- with $p.pdf }}<a class="btn btn-sm btn-primary" href="{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "file" }} PDF</a>{{ end }}
+  {{- with $p.doi }}<a class="btn btn-sm" href="https://doi.org/{{ . }}" target="_blank" rel="noopener">DOI</a>{{ end }}
+  {{- with $p.arxiv }}<a class="btn btn-sm" href="https://arxiv.org/abs/{{ . }}" target="_blank" rel="noopener">arXiv</a>{{ end }}
+  {{- with $p.url }}<a class="btn btn-sm" href="{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "external" }} {{ i18n "publisher" }}</a>{{ end }}
+  {{- with $p.code }}<a class="btn btn-sm" href="{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "github" }} {{ i18n "code" }}</a>{{ end }}
+  {{- with $p.slides }}<a class="btn btn-sm" href="{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "monitor" }} {{ i18n "slides" }}</a>{{ end }}
+  {{- with $p.dataset }}<a class="btn btn-sm" href="{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "archive" }} {{ i18n "dataset" }}</a>{{ end }}
+</div>

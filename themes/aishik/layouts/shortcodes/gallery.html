@@ -1,0 +1,8 @@
+<figure class="gallery-item" itemscope itemtype="https://schema.org/ImageObject">
+  <button type="button" class="gallery-open" data-full="{{ index .Params 0 }}" aria-label="{{ index .Params 1 }}">
+    <img src="{{ index .Params 0 }}" alt="{{ index .Params 1 }}" itemprop="contentUrl" loading="lazy" decoding="async">
+  </button>
+  <figcaption itemprop="name">{{ index .Params 1 }}</figcaption>
+  <meta itemprop="license" content="https://creativecommons.org/licenses/by-sa/4.0/">
+  <meta itemprop="creditText" content="{{ site.Params.author.name }}">
+</figure>

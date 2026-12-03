@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{ partial "page-header.html" (dict "page" . "icon" "archive" "count" (partial "num.html" (i18n "postsCount" (dict "Count" (len $posts))))) }}
+<div class="container section-tight narrow-wide">
+  {{- range $posts.GroupByDate "2006" }}
+  <section class="timeline-year">
+    <h2>{{ if eq .Key "0001" }}{{ i18n "undated" }}{{ else }}{{ partial "num.html" .Key }}{{ end }}</h2>
+    <ol class="timeline">
+      {{- range .Pages }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{- if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time>{{ end }}
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+</div>
+{{ end }}

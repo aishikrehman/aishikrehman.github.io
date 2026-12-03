@@ -1,0 +1,16 @@
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol itemscope itemtype="https://schema.org/BreadcrumbList">
+    {{- $i := 0 -}}
+    {{- range .Ancestors.Reverse }}
+      {{- $i = add $i 1 }}
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="{{ .RelPermalink }}"><span itemprop="name">{{ if .IsHome }}{{ i18n "home" }}{{ else }}{{ .LinkTitle }}{{ end }}</span></a>
+        <meta itemprop="position" content="{{ $i }}">
+      </li>
+    {{- end }}
+    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+      <span itemprop="name">{{ .LinkTitle }}</span>
+      <meta itemprop="position" content="{{ add $i 1 }}">
+    </li>
+  </ol>
+</nav>

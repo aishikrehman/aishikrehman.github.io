@@ -1,0 +1,9 @@
+{{ define "main" }}
+{{ partial "profile-header.html" . }}
+<div class="container profile-grid profile-grid-single">
+  <section class="card">
+    <h2 class="card-title">{{ .Title }}</h2>
+    <div class="prose prose-card">{{ .Content }}</div>
+  </section>
+</div>
+{{ end }}

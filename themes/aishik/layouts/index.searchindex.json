@@ -1,0 +1,13 @@
+{{- $items := slice -}}
+{{- range where site.RegularPages "Params.hidden" "!=" true -}}
+  {{- $items = $items | append (dict
+    "t" .Title
+    "u" .RelPermalink
+    "d" (cond .Date.IsZero "" (partial "date.html" .Date))
+    "g" (.Params.tags | default slice)
+    "s" (.Summary | plainify | htmlUnescape | truncate 200)
+    "c" (.Plain | htmlUnescape | truncate 6000)
+    "k" (.Section | default "page")
+  ) -}}
+{{- end -}}
+{{- $items | jsonify -}}

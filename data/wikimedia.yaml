@@ -1,0 +1,56 @@
+# Wikimedia work, rendered on /about/ (highlights) and /about/wikimedia/ (full).
+# Years are plain numbers; the site turns them into Bangla digits on Bangla pages.
+
+since: 2018
+
+affiliations:
+  - { bn: "উইকিমিডিয়া বাংলাদেশ, নিয়মিত সদস্য", en: "Wikimedia Bangladesh, regular member" }
+  - { bn: "উইকিপিডিয়া ময়মনসিংহ সম্প্রদায়, প্রতিষ্ঠাতা সদস্য", en: "Wikipedia Mymensingh Community, founding member" }
+
+rights:
+  - { bn: "বাংলা উইকিপিডিয়া — প্রশাসক", en: "Bengali Wikipedia — administrator" }
+  - { bn: "বাংলা উইকিঅভিধান — প্রশাসক", en: "Bengali Wiktionary — administrator" }
+  - { bn: "বাংলা উইকিঅভিধান — ইন্টারফেস প্রশাসক", en: "Bengali Wiktionary — interface administrator" }
+  - { bn: "বাংলা উইকিবই — ইন্টারফেস প্রশাসক", en: "Bengali Wikibooks — interface administrator" }
+
+grants:
+  - { bn: "উইকি লাভস উইমেন দক্ষিণ এশিয়া ২০২১", en: "Wiki Loves Women South Asia 2021" }
+  - { bn: "বাংলা সম্প্রদায়ের জন্য আন্দোলন সনদ প্রতিনিধি কর্মসূচি", en: "Movement Charter Ambassador Program for the Bangla community" }
+  - { bn: "উইকি লাভস মনুমেন্টস (বাংলাদেশ) ২০২২ ও ২০২৩ — ক্ষুদ্র অনুদান", en: "Wiki Loves Monuments (Bangladesh) 2022 and 2023 — rapid grants" }
+
+# Campaigns and the roles held in each year
+campaigns:
+  - name: { bn: "উইকি লাভস চিলড্রেন", en: "Wiki Loves Children" }
+    roles:
+      - { year: 2021, bn: "বৈশ্বিক আয়োজক ও সমন্বয়ক", en: "Global organiser and coordinator" }
+  - name: { bn: "উইকি লাভস উইমেন দক্ষিণ এশিয়া", en: "Wiki Loves Women South Asia" }
+    roles:
+      - { year: 2020, bn: "আঞ্চলিক সমন্বয়ক (bnwiki)", en: "Regional coordinator (bnwiki)" }
+      - { year: 2021, bn: "বৈশ্বিক আয়োজক, সমন্বয়ক ও গ্রান্টি", en: "Global organiser, coordinator and grantee" }
+  - name: { bn: "নারীবাদ ও লোকগাথা", en: "Feminism and Folklore" }
+    roles:
+      - { year: 2021, bn: "পর্যালোচক ও সমন্বয়ক (bnwiki)", en: "Reviewer and coordinator (bnwiki)" }
+      - { year: 2022, bn: "আঞ্চলিক আয়োজক ও সমন্বয়ক (bnwiki)", en: "Regional organiser and coordinator (bnwiki)" }
+      - { year: 2023, bn: "আঞ্চলিক আয়োজক ও সমন্বয়ক (bnwiki)", en: "Regional organiser and coordinator (bnwiki)" }
+  - name: { bn: "উইকি লাভস মনুমেন্টস (বাংলাদেশ)", en: "Wiki Loves Monuments (Bangladesh)" }
+    roles:
+      - { year: 2022, bn: "আয়োজক ও জুরি সমন্বয়ক", en: "Organiser and jury coordinator" }
+      - { year: 2023, bn: "আয়োজক ও জুরি সমন্বয়ক", en: "Organiser and jury coordinator" }
+  - name: { bn: "উইকি লাভস আর্থ", en: "Wiki Loves Earth" }
+    roles:
+      - { year: 2022, bn: "বৈশ্বিক পর্যালোচক", en: "Global reviewer" }
+  - name: { bn: "উইকি লাভস আফ্রিকা", en: "Wiki Loves Africa" }
+    roles:
+      - { year: 2023, bn: "প্রাক-পর্যালোচক", en: "Pre-reviewer" }
+  - name: { bn: "উইকি ভালোবাসে লোকগাথা", en: "Wiki Loves Folklore" }
+    roles:
+      - { year: 2023, bn: "আঞ্চলিক আয়োজক ও সমন্বয়ক, বাংলাদেশ", en: "Regional organiser and coordinator, Bangladesh" }
+  - name: { bn: "উইকিপিডিয়া এশীয় মাস", en: "Wikipedia Asian Month" }
+    roles:
+      - { year: 2020, bn: "পর্যালোচক সদস্য (bnwiki)", en: "Jury member (bnwiki)" }
+      - { year: 2021, bn: "আঞ্চলিক সংগঠক ও সমন্বয়ক (bnwiki)", en: "Regional organiser and coordinator (bnwiki)" }
+      - { year: 2022, bn: "আঞ্চলিক সংগঠক ও সমন্বয়ক (bnwiki)", en: "Regional organiser and coordinator (bnwiki)" }
+      - { year: 2023, bn: "আঞ্চলিক সংগঠক ও সমন্বয়ক (bnwiki)", en: "Regional organiser and coordinator (bnwiki)" }
+  - name: { bn: "উইকিমিডিয়া আন্দোলন সনদ প্রতিনিধি কর্মসূচি", en: "Wikimedia Movement Charter Ambassadors Program" }
+    roles:
+      - { year: 2023, bn: "সমন্বয়ক ও গ্রান্টি (বাংলা সম্প্রদায়)", en: "Coordinator and grantee (Bangla community)" }

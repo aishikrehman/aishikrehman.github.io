@@ -1,0 +1,42 @@
+{{- $lang := site.Language.Lang -}}
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="{{ site.Home.RelPermalink }}">
+        <img class="brand-avatar" src="/uploads/Aishik_Rehman.svg" alt="" width="32" height="32">
+        <span class="brand-text"><strong>{{ site.Title }}</strong><small>{{ site.Params.subtitle }}</small></span>
+      </a>
+      <p>{{ i18n "footerAbout" }}</p>
+      {{ partial "social.html" . }}
+    </div>
+    <div>
+      <h2 class="footer-h">{{ i18n "explore" }}</h2>
+      <ul class="footer-links">
+        {{- range site.Menus.footer }}<li><a href="{{ relLangURL .URL }}">{{ .Name }}</a></li>{{ end }}
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">{{ i18n "projects" }}</h2>
+      <ul class="footer-links">
+        {{- range site.Data.projects.groups }}{{ range where .items "featured" true }}
+        {{- $u := .url | default .repo }}
+        <li><a href="{{ $u }}"{{ if hasPrefix $u "http" }} target="_blank" rel="noopener"{{ end }}>{{ index .name $lang }}</a></li>
+        {{- end }}{{ end }}
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">{{ i18n "elsewhere" }}</h2>
+      <ul class="footer-links">
+        <li><a href="{{ site.Params.author.social.github }}" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="{{ site.Params.author.social.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="{{ site.Params.author.social.wikipedia }}" target="_blank" rel="noopener">Wikipedia</a></li>
+        <li><a href="{{ "index.xml" | relLangURL }}">{{ i18n "rss" }}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>{{ partial "num.html" (i18n "allRights" (dict "Year" now.Year)) }}</p>
+    <p class="footer-license">{{ i18n "copyright" }}</p>
+    <p class="footer-built">{{ i18n "builtWith" }} · <a href="https://github.com/{{ site.Params.github.user }}/{{ site.Params.github.repo }}" target="_blank" rel="noopener">{{ partial "icon.html" "github" }} {{ i18n "viewSource" }}</a></p>
+  </div>
+</footer>

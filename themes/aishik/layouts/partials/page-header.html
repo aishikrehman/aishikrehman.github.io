@@ -1,0 +1,10 @@
+{{- /* dict "page" . "icon" "name" "count" "text" */ -}}
+{{- $p := .page -}}
+<header class="page-hero">
+  <div class="container">
+    {{ partial "breadcrumb.html" $p }}
+    <h1 class="page-title">{{ with .icon }}<span class="page-icon">{{ partial "icon.html" (dict "name" . "size" 22) }}</span>{{ end }}{{ $p.Title }}</h1>
+    {{- with $p.Description }}<p class="page-lead">{{ . }}</p>{{ end }}
+    {{- with .count }}<p class="page-count">{{ . }}</p>{{ end }}
+  </div>
+</header>

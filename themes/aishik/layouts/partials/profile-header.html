@@ -1,0 +1,30 @@
+{{- /* LinkedIn-style profile header + GitHub-style tabs. Context: page */ -}}
+{{- $cur := . -}}
+<section class="profile">
+  <div class="container">
+    <div class="profile-card">
+      <div class="profile-cover" aria-hidden="true"></div>
+      <div class="profile-body">
+        <img class="profile-avatar" src="/uploads/Aishik_Rehman.svg" alt="{{ site.Params.author.name }}" width="132" height="132">
+        <div class="profile-info">
+          <h1 class="profile-name">{{ site.Params.author.name }}</h1>
+          <p class="profile-headline">{{ site.Params.author.jobtitle }}</p>
+          <p class="profile-meta">
+            <span>{{ partial "icon.html" "pin" }} {{ i18n "location" }}</span>
+            <span>{{ partial "icon.html" "users" }} {{ i18n "wikimedia" }} {{ partial "num.html" (i18n "since" (dict "Year" site.Data.wikimedia.since)) }}</span>
+          </p>
+        </div>
+        <div class="profile-actions">
+          <a class="btn btn-primary" href="{{ "contact/" | relLangURL }}">{{ partial "icon.html" "mail" }} {{ i18n "ctaContact" }}</a>
+          <a class="btn" href="{{ site.Params.author.social.linkedin }}" target="_blank" rel="noopener">{{ partial "icon.html" "linkedin" }} LinkedIn</a>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="{{ i18n "about" }}">
+        {{- range site.Menus.about }}
+        {{- $u := relLangURL .URL }}
+        <a href="{{ $u }}"{{ if eq $u $cur.RelPermalink }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{- end }}
+      </nav>
+    </div>
+  </div>
+</section>
