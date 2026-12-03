@@ -80,8 +80,8 @@ params:
   giscus:
     repo: aishikrehman/aishikrehman.github.io
     repoId: R_kgDOJP83kA
-    category: Comments
-    categoryId: ""
+    category: Announcements
+    categoryId: "DIC_kwDOJP83kM4DMmoz"
   # Cloudflare Web Analytics beacon token (leave empty if enabled automatically in Cloudflare)
   cfAnalyticsToken: ""
   wikimediaUser: Aishik Rehman
