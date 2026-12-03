@@ -49,14 +49,6 @@
   (dict "url" "projects/" "icon" "repo" "title" (i18n "projects") "text" (i18n "exploreProjects") "n" (len site.Data.projects.groups))
   (dict "url" "tools/" "icon" "wrench" "title" (i18n "tools") "text" (i18n "exploreTools") "n" 4)
 }}
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    {{- range seq 2 }}
-    {{- range site.Params.marquee }}<span>{{ partial "icon.html" "sparkle" }} {{ . }}</span>{{ end }}
-    {{- end }}
-  </div>
-</div>
-
 <section class="section section-explore">
   <div class="container">
     <div class="section-head"><h2>{{ i18n "exploreTitle" }}</h2></div>
