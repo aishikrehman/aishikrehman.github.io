@@ -62,6 +62,8 @@
   {{- $graph = $graph | append (merge $base (dict "@type" "ProfilePage" "name" site.Title "description" $desc "mainEntity" (dict "@id" $personID))) -}}
 {{- else if eq .Section "about" -}}
   {{- $graph = $graph | append (merge $base (dict "@type" "ProfilePage" "name" .Title "mainEntity" (dict "@id" $personID) "about" (dict "@id" $personID))) -}}
+{{- else if eq .Kind "404" -}}
+  {{- $graph = $graph | append (merge $base (dict "@type" "WebPage" "name" .Title)) -}}
 {{- else -}}
   {{- $items := slice -}}
   {{- range .Pages | first 20 }}{{ $items = $items | append (dict "@type" "ListItem" "position" (add (len $items) 1) "url" .Permalink "name" .Title) }}{{ end -}}
