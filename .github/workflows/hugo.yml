@@ -60,6 +60,10 @@ jobs:
           npm install --no-save --no-audit --no-fund playwright@1
           npx playwright install --with-deps chromium
           node scripts/og.mjs public
+      - name: Make all files readable
+        run: |
+          chmod -R a+rX public
+          ls -l public/js
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
