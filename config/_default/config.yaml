@@ -76,12 +76,6 @@ params:
       - "https://en.wikipedia.org/wiki/User:Aishik_Rehman"
       - "https://www.instagram.com/aishikrehman/"
       - "https://bn.wiktionary.org/wiki/User:Aishik_Rehman"
-  # Giscus comments: enable Discussions on the repo, then fill categoryId from https://giscus.app
-  giscus:
-    repo: aishikrehman/aishikrehman.github.io
-    repoId: R_kgDOJP83kA
-    category: Announcements
-    categoryId: "DIC_kwDOJP83kM4DMmoz"
   # Cloudflare Web Analytics beacon token (leave empty if enabled automatically in Cloudflare)
   cfAnalyticsToken: ""
   wikimediaUser: Aishik Rehman

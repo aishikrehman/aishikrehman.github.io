@@ -32,7 +32,6 @@
   <footer class="container narrow article-foot">
     {{ partial "tags.html" . }}
     {{ partial "share.html" . }}
-    {{ partial "comments.html" . }}
     <nav class="pager">
       {{- with .PrevInSection }}<a class="pager-item" href="{{ .RelPermalink }}"><small>{{ partial "icon.html" "arrow-left" }} {{ i18n "prevPost" }}</small><strong>{{ .Title }}</strong></a>{{ else }}<span></span>{{ end }}
       {{- with .NextInSection }}<a class="pager-item pager-next" href="{{ .RelPermalink }}"><small>{{ i18n "nextPost" }} {{ partial "icon.html" "arrow-right" }}</small><strong>{{ .Title }}</strong></a>{{ end }}

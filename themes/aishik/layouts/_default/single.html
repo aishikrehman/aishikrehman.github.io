@@ -71,7 +71,6 @@
       {{- with .NextInSection }}<a class="pager-item pager-next" href="{{ .RelPermalink }}"><small>{{ i18n "nextPost" }} {{ partial "icon.html" "arrow-right" }}</small><strong>{{ .Title }}</strong></a>{{ end }}
     </nav>
 
-    {{ partial "comments.html" . }}
 
     {{- $related := .Site.RegularPages.Related . | first 3 }}
     {{- with $related }}
