@@ -42,6 +42,5 @@
 
   </div>
 </div>
-{{- $js := resources.Get "js/tools.js" | js.Build (dict "minify" true) | fingerprint }}
-<script src="{{ $js.RelPermalink }}" defer></script>
+{{ partialCached "js.html" (dict "src" "js/tools.js" "out" "assets/tools.js") "tools" }}
 {{ end }}

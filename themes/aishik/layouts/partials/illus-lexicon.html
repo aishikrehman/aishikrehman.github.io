@@ -1,0 +1,55 @@
+{{- /* Original hero art: a dictionary entry + lexeme graph + code chip + ink nib. Lexicographer · Wikimedian · BCSE. */ -}}
+{{- $bn := eq site.Language.Lang "bn" -}}
+<svg class="lex-art" viewBox="0 0 360 320" role="img" aria-label="{{ cond $bn "অভিধানের ভুক্তি ও শব্দ-সংযোগের নকশা" "A dictionary entry and a word graph" }}" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lexCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3faf6"/></linearGradient>
+  </defs>
+
+  <!-- lexeme graph behind the card -->
+  <g class="lex-graph" stroke="#51B56D" stroke-width="1.6" fill="none">
+    <path class="lex-edge" d="M300 54 L250 96 M300 54 L332 112 M332 112 L300 168 M250 96 L300 168"/>
+  </g>
+  <g class="lex-nodes" font-family="inherit" font-weight="700" text-anchor="middle">
+    <g class="lex-node" style="--d:0s"><circle cx="300" cy="54" r="17" fill="#ffffff"/><text x="300" y="60" font-size="15" fill="#103b2b">{{ cond $bn "শ" "w" }}</text></g>
+    <g class="lex-node" style="--d:.4s"><circle cx="332" cy="112" r="14" fill="#51B56D"/><text x="332" y="117" font-size="12" fill="#fff">L</text></g>
+    <g class="lex-node" style="--d:.8s"><circle cx="300" cy="168" r="12" fill="#f5b041"/><text x="300" y="172" font-size="11" fill="#103b2b">Q</text></g>
+  </g>
+
+  <!-- dictionary entry card -->
+  <g class="lex-card">
+    <rect x="18" y="40" width="250" height="236" rx="18" fill="url(#lexCard)" stroke="#103b2b" stroke-width="2.5"/>
+    <rect x="18" y="40" width="10" height="236" rx="5" fill="#195e44"/>
+    <text x="46" y="98" font-family="inherit" font-size="{{ cond $bn "40" "36" }}" font-weight="700" fill="#103b2b">{{ cond $bn "ভাষা" "lexis" }}</text>
+    <path class="lex-ink" d="M46 110 C 86 118, 126 104, 170 112" stroke="#f54e00" stroke-width="4" stroke-linecap="round" fill="none" pathLength="1"/>
+    <text x="46" y="138" font-family="ui-monospace, monospace" font-size="13" fill="#4b6b5d">{{ cond $bn "/bʱa.ʃa/" "/ˈlek.sɪs/" }}</text>
+    <rect x="150" y="125" width="44" height="20" rx="10" fill="#e7f3ec"/>
+    <text x="172" y="139" font-family="inherit" font-size="12" font-weight="700" fill="#007348" text-anchor="middle">{{ cond $bn "বি." "n." }}</text>
+    <g font-family="inherit" font-size="13" font-weight="700" fill="#195e44">
+      <text x="46" y="174">{{ cond $bn "১" "1" }}</text>
+      <text x="46" y="214">{{ cond $bn "২" "2" }}</text>
+    </g>
+    <g class="lex-lines" stroke-linecap="round" stroke-width="7">
+      <path d="M66 169 H236" stroke="#cfe5d8" style="--d:.2s"/>
+      <path d="M66 185 H200" stroke="#e1efe7" style="--d:.35s"/>
+      <path d="M66 209 H224" stroke="#cfe5d8" style="--d:.5s"/>
+      <path d="M66 225 H180" stroke="#e1efe7" style="--d:.65s"/>
+    </g>
+    <!-- code chip: BCSE -->
+    <g class="lex-chip">
+      <rect x="46" y="244" width="76" height="22" rx="7" fill="#103b2b"/>
+      <text x="84" y="259" font-family="ui-monospace, monospace" font-size="12" fill="#9fe3b9" text-anchor="middle">&lt;/lex&gt;</text>
+    </g>
+  </g>
+
+  <!-- ink nib -->
+  <g class="lex-nib" transform="translate(196 214) rotate(-35)">
+    <path d="M0 0 L16 0 L20 46 L8 66 L-4 46 Z" fill="#103b2b"/>
+    <path d="M8 66 L8 30" stroke="#fff" stroke-width="1.6"/>
+    <circle cx="8" cy="28" r="3.2" fill="#fff"/>
+    <rect x="-2" y="-34" width="20" height="36" rx="5" fill="#f54e00"/>
+  </g>
+
+  <!-- sparks -->
+  <path class="lex-spark" d="M318 228 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#51B56D"/>
+  <path class="lex-spark" style="--d:1.2s" d="M290 270 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#f54e00"/>
+</svg>

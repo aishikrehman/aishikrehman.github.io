@@ -1133,3 +1133,33 @@ img.zoomable:hover { box-shadow: 0 14px 34px -16px rgba(0, 0, 0, .35); }
 @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
 @media print { .lightbox, .fn-pop, .wotd, .gl-tools { display: none !important; } }
 .btn-sm { padding: 6px 12px; font-size: .86rem; gap: 6px; }
+
+/* ---------- v7: full-width hero in the theme green + lexicon art ---------- */
+.hero.hero-full { padding: 0 !important; border: 0; }
+.hero-full .hero-panel { border-radius: 0; box-shadow: none; animation: none; padding: clamp(40px, 7vw, 88px) 0 clamp(36px, 6vw, 72px);
+  background-color: var(--brand); background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 20px 20px; }
+.hero-full .hero-panel::before { display: none; }
+.hero-full .hero-panel::after { opacity: .5; }
+.hero-full + .quote-band { border-top: 1px solid rgba(255,255,255,.08); }
+.hero-full .hero-grid { align-items: center; }
+.hero-full .hero-art { padding: 0; background: none; box-shadow: none; border-radius: 0; transform: none; }
+.hero-full .hero-art:hover { transform: none; }
+.lex-art { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 26px 38px rgba(0,0,0,.35)); }
+.lex-card { transform-origin: 140px 160px; animation: lexFloat 7s ease-in-out infinite; }
+.lex-ink { stroke-dasharray: 1; stroke-dashoffset: 1; animation: lexInk 1.4s .5s cubic-bezier(.6,.1,.2,1) forwards; }
+.lex-lines path { stroke-dasharray: 180; stroke-dashoffset: 180; animation: lexLine .9s var(--d, 0s) ease-out forwards; animation-delay: calc(var(--d, 0s) + .7s); }
+.lex-edge { stroke-dasharray: 5 6; animation: lexFlow 2.4s linear infinite; }
+.lex-node { transform-box: fill-box; transform-origin: center; animation: lexPop .6s var(--d, 0s) cubic-bezier(.2,1.4,.4,1) both, lexPulse 3.6s calc(var(--d, 0s) + 1s) ease-in-out infinite; }
+.lex-nib { animation: lexNib 6s ease-in-out infinite; transform-box: fill-box; }
+.lex-spark { transform-box: fill-box; transform-origin: center; animation: lexSpark 2.8s var(--d, 0s) ease-in-out infinite; }
+@keyframes lexFloat { 50% { transform: translateY(-6px) rotate(-.6deg); } }
+@keyframes lexInk { to { stroke-dashoffset: 0; } }
+@keyframes lexLine { to { stroke-dashoffset: 0; } }
+@keyframes lexFlow { to { stroke-dashoffset: -22; } }
+@keyframes lexPop { from { opacity: 0; transform: scale(.3); } }
+@keyframes lexPulse { 50% { transform: scale(1.08); } }
+@keyframes lexNib { 0%, 100% { translate: 0 0; } 50% { translate: -10px 4px; } }
+@keyframes lexSpark { 50% { transform: scale(.55) rotate(45deg); opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .lex-art * { animation: none !important; stroke-dashoffset: 0 !important; } }
+@media (max-width: 860px) { .hero-full .hero-art { max-width: 320px; margin: 8px auto 0; } }
+@media (max-width: 640px) { .hero-full .hero-panel { padding: 36px 0 32px; border-radius: 0; } }

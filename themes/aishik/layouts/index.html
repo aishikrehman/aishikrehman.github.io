@@ -5,11 +5,10 @@
 {{- $roles := 0 }}{{ range $wm.campaigns }}{{ $roles = add $roles (len .roles) }}{{ end -}}
 {{- $quotes := index site.Data.quotes $lang -}}
 
-<section class="hero">
-  <div class="container">
+<section class="hero hero-full">
   <div class="hero-panel">
   {{ partial "sparkles.html" . }}
-  <div class="hero-grid">
+  <div class="container hero-grid">
     <div class="hero-text">
       <span class="eyebrow">{{ i18n "heroBadge" }}</span>
       <h1 class="hero-title"><span class="ink">{{ site.Params.author.name }}{{ partial "squiggle.html" . }}</span></h1>
@@ -21,8 +20,7 @@
       {{ partial "social.html" . }}
     </div>
 
-    <div class="hero-art" aria-hidden="true">{{ partial "illus-book.html" . }}</div>
-  </div>
+    <div class="hero-art" aria-hidden="true">{{ partial "illus-lexicon.html" . }}</div>
   </div>
   </div>
 </section>
