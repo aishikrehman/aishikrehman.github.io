@@ -63,7 +63,6 @@ jobs:
       - name: Make all files readable
         run: |
           chmod -R a+rX public
-          ls -l public/js
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
