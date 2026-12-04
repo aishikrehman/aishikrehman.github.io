@@ -1,9 +1,6 @@
 {{- /* Original hero art: a dictionary entry + lexeme graph + code chip + ink nib. Lexicographer · Wikimedian · BCSE. */ -}}
 {{- $bn := eq site.Language.Lang "bn" -}}
 <svg class="lex-art" viewBox="0 0 360 320" role="img" aria-label="{{ cond $bn "অভিধানের ভুক্তি ও শব্দ-সংযোগের নকশা" "A dictionary entry and a word graph" }}" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="lexCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3faf6"/></linearGradient>
-  </defs>
 
   <!-- lexeme graph behind the card -->
   <g class="lex-graph" stroke="#51B56D" stroke-width="1.6" fill="none">
@@ -17,7 +14,7 @@
 
   <!-- dictionary entry card -->
   <g class="lex-card">
-    <rect x="18" y="40" width="250" height="236" rx="18" fill="url(#lexCard)" stroke="#103b2b" stroke-width="2.5"/>
+    <rect x="18" y="40" width="250" height="236" rx="16" fill="#ffffff" stroke="#103b2b" stroke-width="2.5"/>
     <rect x="18" y="40" width="10" height="236" rx="5" fill="#195e44"/>
     <text x="46" y="98" font-family="inherit" font-size="{{ cond $bn "40" "36" }}" font-weight="700" fill="#103b2b">{{ cond $bn "ভাষা" "lexis" }}</text>
     <path class="lex-ink" d="M46 110 C 86 118, 126 104, 170 112" stroke="#f54e00" stroke-width="4" stroke-linecap="round" fill="none" pathLength="1"/>
@@ -36,7 +33,7 @@
     </g>
     <!-- code chip: BCSE -->
     <g class="lex-chip">
-      <rect x="46" y="244" width="76" height="22" rx="7" fill="#103b2b"/>
+      <rect x="46" y="244" width="76" height="22" rx="11" fill="#103b2b"/>
       <text x="84" y="259" font-family="ui-monospace, monospace" font-size="12" fill="#9fe3b9" text-anchor="middle">&lt;/lex&gt;</text>
     </g>
   </g>
@@ -46,7 +43,7 @@
     <path d="M0 0 L16 0 L20 46 L8 66 L-4 46 Z" fill="#103b2b"/>
     <path d="M8 66 L8 30" stroke="#fff" stroke-width="1.6"/>
     <circle cx="8" cy="28" r="3.2" fill="#fff"/>
-    <rect x="-2" y="-34" width="20" height="36" rx="5" fill="#f54e00"/>
+    <rect x="-2" y="-34" width="20" height="36" rx="4" fill="#f54e00"/>
   </g>
 
   <!-- sparks -->

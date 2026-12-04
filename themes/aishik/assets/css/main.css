@@ -1163,3 +1163,33 @@ img.zoomable:hover { box-shadow: 0 14px 34px -16px rgba(0, 0, 0, .35); }
 @media (prefers-reduced-motion: reduce) { .lex-art * { animation: none !important; stroke-dashoffset: 0 !important; } }
 @media (max-width: 860px) { .hero-full .hero-art { max-width: 320px; margin: 8px auto 0; } }
 @media (max-width: 640px) { .hero-full .hero-panel { padding: 36px 0 32px; border-radius: 0; } }
+
+/* ---------- v8: post footer lines up with the text column (sidebar layout) ---------- */
+.has-side .article-foot { max-width: 1100px; padding-right: calc(24px + 290px + 48px); }
+@media (max-width: 1024px) { .has-side .article-foot { max-width: 760px; padding-right: 24px; } }
+@media (max-width: 640px) { .has-side .article-foot { padding-right: 16px; } }
+
+/* ---------- v9: no gradients anywhere — solid theme green + fine dot pattern ---------- */
+:root { --panel: #103b2b; --cover: #103b2b; }
+[data-theme="dark"] { --panel: #0c2a1f; --cover: #0c2a1f; }
+.hero-panel, .post-panel, .page-hero > .container, .book-cover .container, .cta, .wotd, .profile-cover {
+  background-color: var(--brand) !important;
+  background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+}
+.hero-panel::before, .post-panel::before, .page-hero > .container::before,
+.hero-panel::after, .post-panel::after, .page-hero > .container::after, .book-cover .container::after { display: none !important; }
+.progress { background: #51b56d !important; }
+.wm-bar i { background: #51b56d; }
+.page-hero, .article-head, .lit-hero { background: var(--bg-subtle) !important; }
+.section-head h2::before { background: var(--accent); }
+.showcase { background: var(--bg); }
+.side-author { background: var(--bg-subtle); }
+.mini-profile::before { background: var(--accent); }
+.mini-ring { background: var(--accent); }
+.explore-card::before { background: var(--accent); }
+.notfound-code { background: none; -webkit-text-fill-color: currentColor; color: var(--brand); }
+.explore-card:first-child { background-color: var(--brand); background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 20px 20px; }
+.exp-logo { background: var(--brand); }
+/* v9b: hero leftovers, no gradients */
+.hero-panel::before, .hero-panel::after, .hero-full::before, .hero-full::after { display: none !important; background: none !important; }
