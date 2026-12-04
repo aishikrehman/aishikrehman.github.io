@@ -48,16 +48,22 @@
 
   {{- if $isPost }}
   <footer class="container narrow article-foot">
-    <div class="share">
-      <span class="share-label">{{ i18n "share" }}</span>
-      <a class="icon-btn" href="https://www.facebook.com/sharer/sharer.php?u={{ .Permalink | urlquery }}" target="_blank" rel="noopener" aria-label="Facebook">{{ partial "icon.html" "facebook" }}</a>
-      <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ .Permalink | urlquery }}" target="_blank" rel="noopener" aria-label="LinkedIn">{{ partial "icon.html" "linkedin" }}</a>
-      <a class="icon-btn" href="https://x.com/intent/post?url={{ .Permalink | urlquery }}&text={{ .Title | urlquery }}" target="_blank" rel="noopener" aria-label="X">{{ partial "icon.html" "x-social" }}</a>
-      <button class="icon-btn" type="button" data-copy="{{ .Permalink }}" aria-label="{{ i18n "copyLink" }}" title="{{ i18n "copyLink" }}">{{ partial "icon.html" "link" }}</button>
-      {{- with .File }}
-      <a class="edit-link" href="https://github.com/{{ site.Params.github.user }}/{{ site.Params.github.repo }}/edit/{{ site.Params.github.branch }}/content/{{ site.Language.Lang }}/{{ replace .Path "\\" "/" | strings.TrimPrefix "/" }}" target="_blank" rel="noopener">{{ partial "icon.html" "pencil" }} {{ i18n "editOnGithub" }}</a>
-      {{- end }}
+    {{- $bn := eq site.Language.Lang "bn" }}
+    <div class="share share-card">
+      <div class="share-text">
+        <span class="share-ico">{{ partial "icon.html" "message" }}</span>
+        <div><strong>{{ if $bn }}লেখাটি ভালো লাগলে ছড়িয়ে দিন{{ else }}Liked this? Pass it on{{ end }}</strong><small>{{ if $bn }}বন্ধুদের সাথে শেয়ার করুন বা লিংক কপি করুন{{ else }}Share it with friends or copy the link{{ end }}</small></div>
+      </div>
+      <div class="share-btns">
+        <a class="share-pill sp-fb" href="https://www.facebook.com/sharer/sharer.php?u={{ .Permalink | urlquery }}" target="_blank" rel="noopener" aria-label="Facebook">{{ partial "icon.html" "facebook" }}<span>Facebook</span></a>
+        <a class="share-pill sp-li" href="https://www.linkedin.com/sharing/share-offsite/?url={{ .Permalink | urlquery }}" target="_blank" rel="noopener" aria-label="LinkedIn">{{ partial "icon.html" "linkedin" }}<span>LinkedIn</span></a>
+        <a class="share-pill sp-x" href="https://x.com/intent/post?url={{ .Permalink | urlquery }}&text={{ .Title | urlquery }}" target="_blank" rel="noopener" aria-label="X">{{ partial "icon.html" "x-social" }}<span>X</span></a>
+        <button class="share-pill sp-copy" type="button" data-copy="{{ .Permalink }}" aria-label="{{ i18n "copyLink" }}" title="{{ i18n "copyLink" }}">{{ partial "icon.html" "link" }}<span>{{ if $bn }}লিংক কপি{{ else }}Copy link{{ end }}</span></button>
+      </div>
     </div>
+    {{- with .File }}
+    <p class="edit-line"><a class="edit-link" href="https://github.com/{{ site.Params.github.user }}/{{ site.Params.github.repo }}/edit/{{ site.Params.github.branch }}/content/{{ site.Language.Lang }}/{{ replace .Path "\\" "/" | strings.TrimPrefix "/" }}" target="_blank" rel="noopener">{{ partial "icon.html" "pencil" }} {{ i18n "editOnGithub" }}</a></p>
+    {{- end }}
 
     <nav class="pager">
       {{- with .PrevInSection }}<a class="pager-item" href="{{ .RelPermalink }}"><small>{{ partial "icon.html" "arrow-left" }} {{ i18n "prevPost" }}</small><strong>{{ .Title }}</strong></a>{{ else }}<span></span>{{ end }}

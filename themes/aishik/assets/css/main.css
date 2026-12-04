@@ -1193,3 +1193,21 @@ img.zoomable:hover { box-shadow: 0 14px 34px -16px rgba(0, 0, 0, .35); }
 .exp-logo { background: var(--brand); }
 /* v9b: hero leftovers, no gradients */
 .hero-panel::before, .hero-panel::after, .hero-full::before, .hero-full::after { display: none !important; background: none !important; }
+/* v10: share card */
+.share.share-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 24px; border: 0; border-radius: var(--radius); color: #fff;
+  background-color: #103b2b; background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 20px 20px; }
+.share-text { display: flex; align-items: center; gap: 14px; }
+.share-text strong { display: block; font-size: 1.05rem; }
+.share-text small { display: block; color: rgba(255,255,255,.72); font-size: .86rem; margin-top: 2px; }
+.share-ico { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 50%; background: rgba(245,176,65,.16); color: #f5b041; }
+.share-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.share-pill { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 15px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; font: inherit; font-size: .88rem; font-weight: 500; cursor: pointer; text-decoration: none; transition: background .15s, border-color .15s, transform .15s; }
+.share-pill:hover { transform: translateY(-1px); text-decoration: none; color: #fff; }
+.sp-fb:hover { background: #1877f2; border-color: #1877f2; }
+.sp-li:hover { background: #0a66c2; border-color: #0a66c2; }
+.sp-x:hover { background: #000; border-color: #000; }
+.sp-copy { background: #f5b041; border-color: #f5b041; color: #103b2b; }
+.sp-copy:hover { background: #ffc35c; color: #103b2b; }
+.edit-line { margin: 12px 0 0; text-align: right; }
+.edit-line .edit-link { margin: 0; width: auto; }
+@media (max-width: 640px) { .share.share-card { padding: 18px; } .share-btns { width: 100%; } .share-pill { flex: 1 1 auto; justify-content: center; padding: 0 10px; } .edit-line { text-align: left; } }
